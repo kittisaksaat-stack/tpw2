@@ -82,6 +82,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
   --c-tfas:#8B5E3C;
   --c-sara:#66A80F;
   --c-egp:#5F3DC4;
+  --c-ruijie:#E50032;
 }
 
 *{
@@ -465,6 +466,19 @@ body{
 .card:nth-child(11){animation-delay:.70s;}
 .card:nth-child(12){animation-delay:.76s;}
 .card:nth-child(13){animation-delay:.82s;}
+.card:nth-child(14){animation-delay:.88s;}
+
+/* ไอคอนแบบโลโก้แบรนด์ (เช่น Ruijie): พื้นขาวให้โลโก้สีแดงเห็นชัด */
+.icon.icon-logo{
+  background:#fff;
+  border:1px solid color-mix(in srgb, var(--c) 30%, var(--line));
+  padding:0 4px;
+}
+.icon.icon-logo img{
+  display:block;
+  width:100%;
+  height:auto;
+}
 
 .icon{
   position:relative;
@@ -919,6 +933,15 @@ body{
     </div>
     <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
     <small class="host-note">ทำงานบน Server</small>
+  </a>
+
+  <a class="card" style="--c:var(--c-ruijie)" href="https://cloud-as.ruijienetworks.com/sso/login?service=https%3A%2F%2Fcloud-as.ruijienetworks.com%2Fwebproxy%2Fsso%2Fback%3Frewrite%3Doff%26back%3Dhttps%253A%252F%252Fcloud-as.ruijienetworks.com%252Fmacc5%252FadminIntl%252F%2523%252Ftheme-gateway" target="_blank" rel="noopener">
+    <div class="icon icon-logo"><img src="ruijie-logo.svg" alt="Ruijie" loading="lazy" onerror="this.parentNode.classList.remove('icon-logo');this.outerHTML='<i class=&quot;fa-solid fa-wifi&quot;></i>'"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">พิสูจน์</span><span class="w">ตัวตน</span><span class="w">ระบบ</span> <span class="w">Internet</span></h2>
+      <span class="sub">Ruijie Cloud Internet Authentication</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
   </a>
 
 </nav>
