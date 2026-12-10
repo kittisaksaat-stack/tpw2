@@ -1003,13 +1003,31 @@ body{
     if(card.classList.contains('checking')) return;
     card.classList.add('checking');
 
+    // iPhone/iPad (Safari) จะบล็อก window.open ที่เรียกหลัง await
+    // จึงต้องเปิดแท็บใหม่ทันทีตอนกด แล้วค่อยพาไปยังลิงก์หลังเช็คเสร็จ
+    var win = null;
+    try{ win = window.open('', '_blank'); }catch(_){}
+    if(win){
+      try{
+        win.document.title = 'กำลังเปิด...';
+        win.document.body.innerHTML = '<p style="font-family:sans-serif;text-align:center;margin-top:40vh;color:#555">กำลังเชื่อมต่อ...</p>';
+      }catch(_){}
+    }
+
     var ok = await probe(url);
 
     card.classList.remove('checking');
 
     if(ok){
-      window.open(url, '_blank');
+      if(win && !win.closed){
+        try{ win.opener = null; }catch(_){}
+        win.location.href = url;
+      }else{
+        // เปิดแท็บใหม่ไม่ได้ (เช่นโดนบล็อก) ให้เปิดในหน้าเดิมแทน
+        location.href = url;
+      }
     }else{
+      if(win && !win.closed){ try{ win.close(); }catch(_){} }
       showModal();
     }
   });
