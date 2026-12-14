@@ -78,6 +78,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
   --c-store:#F08C00;
   --c-data:#AE3EC9;
   --c-digi:#5B4BDB;
+  --c-lms:#5B2BC4;
   --c-ai:#D6336C;
   --c-web:#3B5BDB;
   --c-tfas:#8B5E3C;
@@ -469,6 +470,7 @@ body{
 .card:nth-child(13){animation-delay:.82s;}
 .card:nth-child(14){animation-delay:.88s;}
 .card:nth-child(15){animation-delay:.94s;}
+.card:nth-child(16){animation-delay:1s;}
 
 /* ไอคอนแบบโลโก้แบรนด์ (เช่น Ruijie): พื้นขาวให้โลโก้สีแดงเห็นชัด */
 .icon.icon-logo{
@@ -480,6 +482,13 @@ body{
   display:block;
   width:100%;
   height:auto;
+}
+/* โลโก้ที่เป็นสี่เหลี่ยมมนเต็มกรอบอยู่แล้ว (เช่น DIGI LMS): ไม่ต้องมีพื้นขาว/ขอบ */
+.icon.icon-logo.icon-logo-full{
+  background:transparent;
+  border:none;
+  padding:0;
+  overflow:hidden;
 }
 
 .icon{
@@ -819,6 +828,14 @@ body{
     <div class="text">
       <h2><span class="w">เว็บไซต์</span><span class="w">โรงเรียน</span> <span class="w">(SchoolCMS)</span></h2>
       <span class="sub">School Website</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+  <a class="card" style="--c:var(--c-lms)" data-probe href="https://www.tpw.ac.th/digilms" target="_blank" rel="noopener">
+    <div class="icon icon-logo icon-logo-full"><img src="digilms-logo.png" alt="DIGI LMS" loading="lazy" onerror="this.parentNode.classList.remove('icon-logo','icon-logo-full');this.outerHTML='<i class=&quot;fa-solid fa-graduation-cap&quot;></i>'"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">บริหาร</span><span class="w">จัดการ</span><span class="w">การเรียนรู้</span> <span class="w">(DIGI LMS)</span></h2>
+      <span class="sub">Learning Management System</span>
     </div>
     <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
   </a>
