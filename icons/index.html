@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>โรงเรียนทุ่งโพวิทยา | Digital Platform</title>
+
+<meta name="description" content="ศูนย์รวมระบบดิจิทัลของโรงเรียนทุ่งโพวิทยา — แผนงานและโครงการ เช็คเวลาเรียน การลา งานบุคคล และระบบร้านค้าสวัสดิการ">
+
+<!-- ===== FAVICON: ครอบคลุม iOS / Android / Windows / macOS / Linux ===== -->
+
+<!-- 1) SVG — คมทุกความละเอียด ใช้โดย Chrome, Edge, Firefox, Opera ทุก OS -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<!-- 2) ICO หลายขนาดในไฟล์เดียว — Windows, Safari รุ่นเก่า, เบราว์เซอร์ที่ไม่รองรับ SVG -->
+<link rel="icon" type="image/x-icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
+<link rel="shortcut icon" href="favicon.ico">
+
+<!-- 3) PNG สำรอง — Linux (GNOME/KDE), เบราว์เซอร์ที่เลือกขนาดเอง -->
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+
+<!-- 4) iOS / iPadOS — "เพิ่มไปยังหน้าจอโฮม" (ต้องทึบแสง ไม่มีมุมมน iOS ตัดให้เอง) -->
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- 5) macOS Safari — ไอคอนแท็บที่ปักหมุด -->
+<link rel="mask-icon" href="safari-pinned-tab.svg" color="#E8590C">
+
+<!-- 6) Android / Chrome / PWA — รวมไอคอน maskable สำหรับ adaptive icon -->
+<link rel="manifest" href="manifest.json">
+
+<!-- 7) Windows — ไทล์ใน Start Menu -->
+<meta name="msapplication-config" content="browserconfig.xml">
+<meta name="msapplication-TileColor" content="#E8590C">
+<meta name="msapplication-TileImage" content="mstile-150x150.png">
+
+<!-- สีธีมของ address bar / status bar -->
+<meta name="theme-color" content="#EDE7DC">
+<meta name="application-name" content="ทุ่งโพวิทยา">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ทุ่งโพวิทยา">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+<style>
+
+:root{
+  /* พื้นผิวและตัวอักษร */
+  --paper:#EDE7DC;
+  --paper-2:#E4DCCD;
+  --surface:#FFFFFF;
+  --ink:#211E1A;
+  --ink-2:#57514A;
+  --ink-3:#8B837A;
+  --line:#DFD6C6;
+  --line-2:#CFC3AE;
+
+  /* สีประจำแต่ละระบบ */
+  --c-plan:#FF6A00;
+  --c-attend:#0DAE88;
+  --c-leave:#DE2A86;
+  --c-safety:#E89A00;
+  --c-hr:#4554E8;
+  --c-server:#E5262B;
+  --c-store:#0A8FE0;
+  --c-data:#A92AD6;
+  --c-digi:#5B4BDB;
+  --c-lms:#5B2BC4;
+  --c-ai:#7C3AED;
+  --c-web:#2C74F0;
+  --c-tfas:#A0522D;
+  --c-sara:#22AA48;
+  --c-egp:#5E9E0A;
+  --c-ruijie:#E50032;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  -webkit-text-size-adjust:100%;
+  /* กัน Chrome บน Android ขยายตัวอักษรเอง (font boosting) จนการ์ดบวม */
+  text-size-adjust:100%;
+}
+
+body{
+  font-family:'Anuphan','Segoe UI',system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(70,52,30,.10) 1px, transparent 0),
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(232,89,12,.10), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 100% 100%, rgba(28,126,214,.08), transparent 70%);
+  background-size:22px 22px, 100% 100%, 100% 100%;
+  background-attachment:scroll, fixed, fixed;
+  min-height:100vh;
+  padding:26px 18px calc(34px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+
+  /* ห้ามตัดกลางคำ — ภาษาไทยไม่มีช่องว่างคั่นคำ ถ้าไม่กำหนด
+     เบราว์เซอร์บางตัวจะตัดตรงไหนก็ได้ ทำให้คำขาดกลางคัน
+     จุดที่ตัดได้จริงกำหนดด้วยแท็ก  ในเนื้อหา */
+  word-break:normal;
+  overflow-wrap:normal;
+  line-break:strict;
+  -webkit-hyphens:none;
+  hyphens:none;
+}
+
+.container{
+  max-width:520px;
+  margin:auto;
+}
+
+/* ---------- HEADER ---------- */
+
+.header{
+  position:relative;
+  background:#FF8A3D;
+  background-image:
+    radial-gradient(ellipse 80% 95% at 102% -8%, #FFD972 0%, rgba(255,217,114,0) 58%),
+    radial-gradient(ellipse 92% 100% at -8% 116%, #FF6B6B 0%, rgba(255,107,107,0) 62%),
+    linear-gradient(146deg,#FFB454 0%,#FF9040 44%,#FA6E3C 100%);
+  border-radius:22px;
+  padding:26px 24px 22px;
+  overflow:hidden;
+  box-shadow:0 14px 34px -16px rgba(200,80,30,.55);
+  animation:riseIn .5s cubic-bezier(.22,1,.36,1) both;
+}
+
+/* แสงอุ่นที่ลอยไปมาอยู่หลังหัวเว็บ */
+.header::before{
+  content:'';
+  position:absolute;
+  top:-150px;
+  left:-110px;
+  width:330px;
+  height:330px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,240,200,.42), rgba(255,225,160,.14) 45%, transparent 70%);
+  pointer-events:none;
+  animation:drift 15s ease-in-out infinite alternate;
+}
+
+@keyframes drift{
+  from{ transform:translate(0,0) scale(1); }
+  to  { transform:translate(150px,80px) scale(1.2); }
+}
+
+/* แถบสี 7 ช่องที่ไหลไปเรื่อยๆ บนขอบบน (หนึ่งช่องต่อหนึ่งระบบ) */
+.header::after{
+  content:'';
+  position:absolute;
+  top:0; left:0;
+  width:200%;
+  height:5px;
+  background:linear-gradient(90deg,
+    var(--c-plan)   0        7.1429%,
+    var(--c-attend) 7.1429%  14.2857%,
+    var(--c-leave)  14.2857% 21.4286%,
+    var(--c-safety) 21.4286% 28.5714%,
+    var(--c-hr)     28.5714% 35.7143%,
+    var(--c-server) 35.7143% 42.8571%,
+    var(--c-store)  42.8571% 50%,
+    var(--c-plan)   50%      57.1429%,
+    var(--c-attend) 57.1429% 64.2857%,
+    var(--c-leave)  64.2857% 71.4286%,
+    var(--c-safety) 71.4286% 78.5714%,
+    var(--c-hr)     78.5714% 85.7143%,
+    var(--c-server) 85.7143% 92.8571%,
+    var(--c-store)  92.8571% 100%);
+  animation:ribbon 22s linear infinite;
+}
+
+@keyframes ribbon{
+  to{ transform:translateX(-50%); }
+}
+
+@keyframes riseIn{
+  from{opacity:0; transform:translateY(14px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.brand{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.brand-mark{
+  position:relative;
+  width:58px;
+  height:58px;
+  flex-shrink:0;
+  border-radius:17px;
+  background:linear-gradient(150deg,#FF8A4C 0%,#F2541B 55%,#C9300A 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 22px -8px rgba(140,30,0,.65),
+             0 0 0 1px rgba(255,255,255,.18),
+             inset 0 1px 0 rgba(255,255,255,.35);
+  animation:bob 5s ease-in-out infinite;
+}
+
+/* โลโก้ลอยขึ้นลงเบาๆ */
+@keyframes bob{
+  0%,100%{ transform:translateY(0) rotate(0deg); }
+  50%    { transform:translateY(-4px) rotate(-2deg); }
+}
+
+/* วงแหวนแสงที่แผ่ออกเป็นจังหวะ */
+.brand-mark::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:17px;
+  border:2px solid rgba(201,48,10,.55);
+  animation:halo 3.6s ease-out infinite;
+  pointer-events:none;
+}
+
+@keyframes halo{
+  0%      { transform:scale(1);    opacity:.55; }
+  60%,100%{ transform:scale(1.45); opacity:0; }
+}
+
+.brand-mark svg{
+  width:35px;
+  height:35px;
+  overflow:visible;
+  /* เงาเข้มใต้ตัวหมวก + แสงส้มเรืองรอบๆ ให้ลอยเด่นออกจากพื้น */
+  filter:drop-shadow(0 3px 3px rgba(110,20,0,.40));
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+
+.header:hover .brand-mark svg{
+  transform:scale(1.1) rotate(-6deg);
+}
+
+/* พู่หมวกครุยแกว่งไปมา */
+.tassel{
+  transform-origin:84px 42px;
+  animation:swing 3.4s ease-in-out infinite;
+}
+
+@keyframes swing{
+  0%,100%{ transform:rotate(-13deg); }
+  50%    { transform:rotate(13deg); }
+}
+
+.brand h1{
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-.3px;
+  line-height:1.25;
+  color:#4A1806;
+  text-shadow:0 1px 0 rgba(255,255,255,.22);
+}
+
+.brand p{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin-top:6px;
+  padding:3px 11px 3px 9px;
+  border-radius:999px;
+  background:rgba(255,255,255,.55);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:#57200A;
+}
+
+/* ไฟสถานะกะพริบ บอกว่าระบบออนไลน์ */
+.live-dot{
+  position:relative;
+  width:7px;
+  height:7px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#0B6B3A;
+}
+
+.live-dot::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:#0B6B3A;
+  animation:ping 2s cubic-bezier(0,0,.2,1) infinite;
+}
+
+@keyframes ping{
+  0%      { transform:scale(1);   opacity:.8; }
+  75%,100%{ transform:scale(2.8); opacity:0; }
+}
+
+.info{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:8px;
+  margin-top:20px;
+  padding-top:18px;
+  border-top:1px dashed rgba(74,24,6,.30);
+}
+
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:500;
+  color:#4A1806;
+  background:rgba(255,251,244,.60);
+  border:1px solid rgba(255,255,255,.75);
+  padding:6px 12px;
+  border-radius:9px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+
+.chip i{ font-size:11px; color:#9A3412; }
+
+.chip.update-chip{
+  margin-left:auto;
+  cursor:pointer;
+  color:#F0FDFA;
+  background:#0E7490;
+  border-color:#0B5F76;
+  font-weight:700;
+  box-shadow:0 4px 12px -4px rgba(6,50,64,.65),
+             inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .18s ease, background .18s ease, box-shadow .18s ease;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.chip.update-chip i{ color:#7DE0F0; }
+
+.chip.update-chip:hover{
+  background:#1189A8;
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px -5px rgba(6,50,64,.8),
+             inset 0 1px 0 rgba(255,255,255,.28);
+}
+
+.chip.update-chip:active{ transform:translateY(0) scale(.97); }
+
+.chip.update-chip.busy{ cursor:progress; opacity:.75; }
+.chip.update-chip.busy i{ animation:spin 1s linear infinite; }
+
+/* ---------- SECTION LABEL ---------- */
+
+.section-label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:30px 2px 14px;
+  font-size:14px;
+  font-weight:700;
+  /* ไม่ใส่ letter-spacing กับข้อความไทย เพราะสระและวรรณยุกต์
+     ต้องเกาะติดพยัญชนะ ถ้าดันให้ห่างจะอ่านยากและดูขาดเป็นตัวๆ */
+  letter-spacing:0;
+  color:var(--ink-2);
+  animation:riseIn .5s cubic-bezier(.22,1,.36,1) both .08s;
+}
+
+/* รวมทุกคำเป็นก้อนเดียว ไม่งั้น gap:10px ของ flex จะแทรกระหว่างคำ */
+.label-text{ white-space:nowrap; }
+
+.section-label::before{
+  content:'';
+  width:9px;
+  height:9px;
+  border-radius:3px;
+  background:var(--c-plan);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--c-plan) 20%, transparent);
+}
+
+.section-label::after{
+  content:'';
+  flex:1;
+  height:2px;
+  border-radius:2px;
+  background:linear-gradient(90deg, var(--line-2), transparent);
+}
+
+/* ---------- CARDS ---------- */
+
+.card{
+  --c:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--c) 9%, #fff) 0%, #fff 62%);
+  border:1px solid color-mix(in srgb, var(--c) 26%, var(--line));
+  border-left:5px solid var(--c);
+  border-radius:16px;
+  padding:14px 16px;
+  margin-bottom:11px;
+  text-decoration:none;
+  color:inherit;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 2px 4px rgba(33,30,26,.07);
+  transition:transform .22s cubic-bezier(.22,1,.36,1),
+             box-shadow .22s ease,
+             border-color .22s ease,
+             background .22s ease;
+  opacity:0;
+  animation:riseIn .5s cubic-bezier(.22,1,.36,1) forwards;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ไฮไลต์สีที่แผ่ออกตอน hover */
+.card::before{
+  content:'';
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:100%;
+  background:linear-gradient(100deg, color-mix(in srgb, var(--c) 20%, #fff) 0%, transparent 70%);
+  opacity:0;
+  transition:opacity .28s ease;
+  pointer-events:none;
+}
+
+.card:hover::before{ opacity:1; }
+
+.card:hover{
+  transform:translateY(-3px);
+  border-color:var(--c);
+  box-shadow:0 12px 26px -12px color-mix(in srgb, var(--c) 70%, transparent),
+             0 4px 8px rgba(33,30,26,.10);
+}
+
+.card:active{ transform:translateY(-1px) scale(.995); }
+
+.card:nth-child(1){animation-delay:.10s;}
+.card:nth-child(2){animation-delay:.16s;}
+.card:nth-child(3){animation-delay:.22s;}
+.card:nth-child(4){animation-delay:.28s;}
+.card:nth-child(5){animation-delay:.34s;}
+.card:nth-child(6){animation-delay:.40s;}
+.card:nth-child(7){animation-delay:.46s;}
+.card:nth-child(8){animation-delay:.52s;}
+.card:nth-child(9){animation-delay:.58s;}
+.card:nth-child(10){animation-delay:.64s;}
+.card:nth-child(11){animation-delay:.70s;}
+.card:nth-child(12){animation-delay:.76s;}
+.card:nth-child(13){animation-delay:.82s;}
+.card:nth-child(14){animation-delay:.88s;}
+.card:nth-child(15){animation-delay:.94s;}
+.card:nth-child(16){animation-delay:1s;}
+
+/* ไอคอนแบบโลโก้แบรนด์ (เช่น Ruijie): พื้นขาวให้โลโก้สีแดงเห็นชัด */
+.icon.icon-logo{
+  background:#fff;
+  border:1px solid color-mix(in srgb, var(--c) 30%, var(--line));
+  padding:0 4px;
+}
+.icon.icon-logo img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+/* โลโก้ที่เป็นสี่เหลี่ยมมนเต็มกรอบอยู่แล้ว (เช่น DIGI LMS): ไม่ต้องมีพื้นขาว/ขอบ */
+.icon.icon-logo.icon-logo-full{
+  background:transparent;
+  border:none;
+  padding:0;
+  overflow:hidden;
+}
+
+.icon{
+  position:relative;
+  z-index:1;
+  width:46px;
+  height:46px;
+  flex-shrink:0;
+  border-radius:13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
+  color:#fff;
+  background:var(--c);
+  box-shadow:0 5px 12px -5px color-mix(in srgb, var(--c) 90%, transparent),
+             inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .22s ease;
+}
+
+.card:hover .icon{
+  transform:scale(1.08) rotate(-6deg);
+  box-shadow:0 8px 18px -6px color-mix(in srgb, var(--c) 95%, transparent),
+             inset 0 1px 0 rgba(255,255,255,.28);
+}
+
+.text{
+  position:relative;
+  z-index:1;
+  min-width:0;
+  flex:1;
+}
+
+.text h2{
+  font-size:15.5px;
+  font-weight:600;
+  letter-spacing:-.2px;
+  line-height:1.35;
+}
+
+.text span.sub{
+  display:block;
+  margin-top:1px;
+  font-size:11.5px;
+  font-weight:500;
+  color:var(--ink-3);
+  letter-spacing:.2px;
+}
+
+.badge{
+  display:inline-block;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:0;
+  color:#8A6100;
+  background:#FFF3BF;
+  border:1px solid #FFE066;
+  padding:1.5px 7px;
+  border-radius:6px;
+  margin-left:7px;
+  vertical-align:middle;
+  white-space:nowrap;
+}
+
+.arrow{
+  position:relative;
+  z-index:1;
+  flex-shrink:0;
+  width:28px;
+  height:28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:9px;
+  font-size:12px;
+  color:var(--c);
+  background:color-mix(in srgb, var(--c) 13%, #fff);
+  transition:transform .22s cubic-bezier(.22,1,.36,1), color .22s ease, background .22s ease;
+}
+
+.card:hover .arrow{
+  transform:translateX(3px);
+  color:#fff;
+  background:var(--c);
+}
+
+/* การ์ดที่ยังไม่เปิดใช้ */
+.card.disabled{
+  cursor:default;
+  background:#F7F4EE;
+  border-color:var(--line);
+  border-left-color:var(--c-data);
+}
+
+.card.disabled .text h2{ color:var(--ink-2); }
+
+.card.disabled:hover{
+  transform:none;
+  border-color:var(--line);
+  border-left-color:var(--c-data);
+  box-shadow:0 2px 4px rgba(33,30,26,.07);
+}
+
+.card.disabled:hover::before{ opacity:0; }
+.card.disabled:hover .icon{ transform:none; }
+.card.disabled:hover .arrow{
+  transform:none;
+  color:var(--c-data);
+  background:color-mix(in srgb, var(--c-data) 13%, #fff);
+}
+
+/* สถานะกำลังตรวจสอบ server */
+.card.checking{ opacity:.7; cursor:progress; }
+.card.checking .arrow i{ animation:spin 1s linear infinite; }
+
+@keyframes spin{ to{transform:rotate(360deg);} }
+
+/* ---------- FOOTER ---------- */
+
+.footer{
+  margin-top:26px;
+  text-align:center;
+  font-size:12px;
+  color:var(--ink-2);
+  line-height:2;
+  animation:riseIn .5s cubic-bezier(.22,1,.36,1) both .55s;
+}
+
+.footer .ver{
+  display:inline-block;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.6px;
+  color:#FFF3E2;
+  background:var(--ink);
+  padding:3px 12px;
+  border-radius:999px;
+}
+
+.footer .heart{ color:var(--c-server); }
+
+/* ข้อความเล็กจางมุมขวาล่างของการ์ด (เช่น บอกเครื่อง server ที่ใช้รัน) */
+/* เผื่อที่ด้านล่างไม่ให้ข้อความทับคำบรรยาย */
+.card:has(.host-note){ padding-bottom:22px; }
+.card .host-note{
+  position:absolute;
+  right:12px;
+  bottom:5px;
+  font-size:9.5px;
+  line-height:1;
+  color:var(--ink-3);
+  opacity:.7;
+  white-space:nowrap;
+  pointer-events:none;
+}
+
+/* ---------- MODAL ---------- */
+
+.modal-bg{
+  position:fixed;
+  inset:0;
+  background:rgba(26,26,26,.42);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  z-index:999;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease;
+}
+
+.modal-bg.show{ opacity:1; pointer-events:auto; }
+
+.modal-box{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:28px 26px 22px;
+  max-width:340px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 24px 60px -20px rgba(26,26,26,.4);
+  transform:translateY(12px) scale(.96);
+  transition:transform .25s cubic-bezier(.22,1,.36,1);
+}
+
+.modal-bg.show .modal-box{ transform:translateY(0) scale(1); }
+
+.modal-box .m-icon{
+  width:52px;
+  height:52px;
+  margin:0 auto 15px;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:21px;
+  color:var(--c-server);
+  background:#FFF0F0;
+  border:1px solid #FFC9C9;
+}
+
+.modal-box h3{
+  font-size:16.5px;
+  font-weight:700;
+  margin-bottom:7px;
+  letter-spacing:-.2px;
+}
+
+.modal-box p{
+  font-size:13px;
+  color:var(--ink-2);
+  line-height:1.65;
+  margin-bottom:20px;
+}
+
+.modal-box button{
+  font-family:inherit;
+  font-size:14px;
+  font-weight:600;
+  color:#fff;
+  background:var(--ink);
+  border:none;
+  border-radius:11px;
+  padding:11px 34px;
+  cursor:pointer;
+  transition:background .18s ease, transform .18s ease;
+}
+
+.modal-box button:hover{ background:#333; transform:translateY(-1px); }
+.modal-box button:active{ transform:translateY(0) scale(.98); }
+
+/* ---------- RESPONSIVE ---------- */
+
+/* จอมือถือ: ย่อชิปข้อมูลเหลือแค่ไอคอน เพื่อให้ปุ่ม Update อยู่บรรทัดเดียวกัน */
+@media (max-width:520px){
+  .info{ gap:6px; }
+  .chip{ padding:7px 10px; }
+  .chip:not(.update-chip) .chip-label{
+    position:absolute;
+    width:1px; height:1px;
+    padding:0; margin:-1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+  }
+  .chip:not(.update-chip) i{ font-size:12.5px; }
+}
+
+@media (max-width:380px){
+  body{ padding-left:12px; padding-right:12px; }
+  .brand h1{ font-size:19.5px; }
+  .text h2{ font-size:14px; line-height:1.3; }
+  .text span.sub{ font-size:11px; line-height:1.3; }
+  .chip{ padding:7px 9px; font-size:11.5px; }
+  .icon{ width:42px; height:42px; font-size:17px; border-radius:12px; }
+  .card{ gap:10px; padding:11px 12px; border-radius:14px; }
+  .arrow{ width:26px; height:26px; }
+}
+
+/* จอมือถือ: เพิ่มพื้นที่ให้ชื่อเมนู (ลดขอบ ช่องไฟ ลูกศร)
+   ให้คำท้ายๆ เช่น "สถานศึกษา" หรือ "(DIGI LMS)" ขึ้นบรรทัดแรกได้ */
+@media (max-width:600px){
+  body{ padding-left:12px; padding-right:12px; }
+  .card{ gap:10px; padding:12px 10px 12px 12px; }
+  .icon{ width:42px; height:42px; border-radius:12px; }
+  .text h2{ font-size:14.5px; letter-spacing:-.3px; }
+  .text span.sub{ font-size:11px; letter-spacing:0; }
+  .arrow{ width:24px; height:24px; border-radius:8px; font-size:11px; }
+}
+@media (max-width:400px){
+  .card{ gap:8px; padding:11px 8px 11px 10px; }
+  .text h2{ font-size:14px; }
+  .arrow{ width:22px; height:22px; }
+}
+
+/* กันล้นจอ: การ์ดและข้อความต้องหดได้ตามความกว้างจอเสมอ
+   (Android บางเครื่องตั้งตัวอักษรใหญ่ ทำให้คำยาวดันการ์ดเกินจอ) */
+.menu, .card{ max-width:100%; }
+.text h2, .text span.sub{ overflow-wrap:anywhere; }
+
+/* จอแคบมาก หรือผู้ใช้ตั้งตัวอักษรใหญ่: ยอมให้ตัดบรรทัดในคำไทยได้ ดีกว่าล้นออกนอกการ์ด */
+@media (max-width:340px){
+  .text .w{ white-space:normal; }
+}
+
+/* จอแคบมาก (เช่น iPhone SE): ตัดชิปข้อมูลออก เหลือแต่ปุ่ม Update
+   กันไม่ให้ล้นออกนอกกรอบตอนข้อความในปุ่มเปลี่ยนเป็น "กำลังโหลดใหม่..." */
+@media (max-width:345px){
+  .chip:not(.update-chip){ display:none; }
+  .chip.update-chip{ margin-left:0; }
+}
+
+/* เคารพการตั้งค่า "ลดการเคลื่อนไหว" ของระบบผู้ใช้ */
+@media (prefers-reduced-motion:reduce){
+  *{ animation-duration:.01ms !important; animation-iteration-count:1 !important;
+     transition-duration:.01ms !important; }
+  .card{ opacity:1; }
+  .brand-mark::after,
+  .live-dot::after{ display:none; }
+}
+
+
+/* ล็อกคำไทยไม่ให้ถูกฉีกกลางคำ — แต่ละ  คือหนึ่งคำ
+   เบราว์เซอร์ตัดบรรทัดได้เฉพาะ "ระหว่าง" span เท่านั้น
+   (แท็ก wbr ใช้ไม่ได้ผล เพราะมันแค่เพิ่มจุดตัด ไม่ได้ห้ามตัดที่อื่น) */
+.w{ white-space:nowrap; }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+
+  <div class="brand">
+    <div class="brand-mark">
+      <!-- หมวกครุย: พู่ด้านขวาแกว่งไปมา -->
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="capTop" x1="0" y1="0" x2="0.4" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#FFE6D3"/>
+          </linearGradient>
+          <linearGradient id="capCup" x1="0" y1="0" x2="0.2" y2="1">
+            <stop offset="0%" stop-color="#FFE2CC"/>
+            <stop offset="100%" stop-color="#FFC7A1"/>
+          </linearGradient>
+        </defs>
+        <path d="M28 48 V66 C28 66 37 74 50 74 C63 74 72 66 72 66 V48 L50 59 Z" fill="url(#capCup)"/>
+        <path d="M50 26 L84 42 L50 58 L16 42 Z" fill="url(#capTop)"/>
+        <g class="tassel">
+          <path d="M84 42 V63" stroke="#FFD34D" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+          <circle cx="84" cy="68" r="4.6" fill="#FFC21F"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <h1><span class="w">โรงเรียน</span><span class="w">ทุ่งโพวิทยา</span></h1>
+      <p><span class="live-dot"></span>Digital School Platform</p>
+    </div>
+  </div>
+
+  <div class="info">
+    <span class="chip" title="Mobile Friendly"><i class="fa-solid fa-mobile-screen"></i><span class="chip-label">Mobile Friendly</span></span>
+    <span class="chip" title="Cloud"><i class="fa-solid fa-cloud"></i><span class="chip-label">Cloud</span></span>
+    <span class="chip" title="Secure"><i class="fa-solid fa-shield-halved"></i><span class="chip-label">Secure</span></span>
+    <span class="chip update-chip" id="updateApp" role="button" tabindex="0" title="ล้างแคชและโหลดเวอร์ชันล่าสุด">
+      <i class="fa-solid fa-rotate"></i><span id="updateAppTxt">Update App</span>
+    </span>
+  </div>
+
+</header>
+
+<div class="section-label"><span class="label-text"><span class="w">เมนู</span><span class="w">ระบบ</span><span class="w">ทั้งหมด</span></span></div>
+
+<nav class="menu">
+
+  <a class="card" style="--c:var(--c-web)" data-probe href="https://www.tpw.ac.th/" target="_blank" rel="noopener">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/web.svg" alt="School Website" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">เว็บไซต์</span><span class="w">โรงเรียน</span> <span class="w">(SchoolCMS)</span></h2>
+      <span class="sub">School Website</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-tfas)" data-probe href="https://www.tpw.ac.th/tfas/" target="_blank" rel="noopener">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/tfas.svg" alt="TFaS" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">ลงเวลา</span><span class="w">ปฏิบัติงาน</span><span class="w">ด้วย</span><span class="w">ใบหน้า</span> <span class="w">(TFaS)</span></h2>
+      <span class="sub">Face Recognition Time Attendance System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-sara)" href="https://www.edunexone.com/sara" target="_blank" rel="noopener">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/sara.svg" alt="SARA" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">สารบรรณ</span><span class="w">อิเล็กทรอนิกส์</span><span class="w">อัจฉริยะ</span> <span class="w">(SARA)</span></h2>
+      <span class="sub">Smart Administrative &amp; Routing Application</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-plan)" href="https://script.google.com/a/macros/nongjok.ac.th/s/AKfycbxNDMDe8Cp8WYuo08rYrvCJbmbBevPND0dp2wRLxA6tQTNT-AfZWCSvlyejxTQ6VCo0Zw/exec" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/plan.svg" alt="Project Management" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">แผนงาน</span><span class="w">และ</span><span class="w">โครงการ</span></h2>
+      <span class="sub">Project Management System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-attend)" href="https://script.google.com/macros/s/AKfycbwthQWsTmnOM_Y9gXFHZa2xbWZs40rSqxDHfk7E-grZkOd1RMKIY0VFUy4TImNXgTPpsQ/exec" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/attend.svg" alt="Student Time Attendance" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">เช็คเวลา</span><span class="w">มาเรียน</span><span class="w">ของ</span><span class="w">นักเรียน</span></h2>
+      <span class="sub">Student Time Attendance</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-leave)" href="https://script.google.com/macros/s/AKfycbwJj_SYHR7y9Hi8KLzCq91LDaucroUg2HMiyMoQyPZ3oU1yws3AiEHXsQ6wHVnu6zb-JA/exec" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/leave.svg" alt="Leave System" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">การลา</span><span class="w">และ</span><span class="w">ขออนุญาต</span><span class="w">ออก</span><span class="w">นอกสถานที่</span></h2>
+      <span class="sub">Leave &amp; Off-Site Permission System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-ai)" href="https://script.google.com/macros/s/AKfycbwgdhONRBC9Zfpq56c-ROkUNbdg3X1fMb3GOp5ydO9YWLJ7TnR3q8jTr5TszUyXteP8/exec" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/ai.svg" alt="AI Auto-Scheduling" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">จัดตารางสอน</span><span class="w">อัตโนมัติ</span><span class="w">ด้วย</span> <span class="w">AI</span></h2>
+      <span class="sub">AI Auto-Scheduling System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-safety)" href="https://script.google.com/macros/s/AKfycbwuAQJCUEGq04f6brBtPFwHVrH7Kh9LXvDxy-nyk0KuK61v4AXwDP-8qX3Y1y5WI62bIQ/exec" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/safety.svg" alt="School Safety" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">เฝ้าระวัง</span><span class="w">และ</span><span class="w">แจ้งเตือน</span><span class="w">ความปลอดภัย</span><span class="w">ใน</span><span class="w">สถานศึกษา</span></h2>
+      <span class="sub">School Safety Monitoring &amp; Alert System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-hr)" href="https://script.google.com/macros/s/AKfycbyQgwz2-VlrZPWU0EZeo8kyXflR_w_BysrwU7MgOWfUyXD0PmyAvxDiohbC4vbpU-6h/exec" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/hr.svg" alt="HR System" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">สารสนเทศ</span><span class="w">บริหาร</span><span class="w">งานบุคคล</span></h2>
+      <span class="sub">Human Resource Information System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-data)" href="https://script.google.com/macros/s/AKfycbw-7_4fJyuQtWwlcD7BHe00yrdbULNMluTkxYH4ooj4rTj1ddecNkzU6lONNR5b3e_iqg/exec" target="_blank" rel="noopener">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/drive.svg" alt="TPW School Drive" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">บริหาร</span><span class="w">จัดการ</span><span class="w">คลังข้อมูล</span></h2>
+      <span class="sub">TPW School Drive</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-lms)" data-probe href="https://www.tpw.ac.th/digilms" target="_blank" rel="noopener">
+    <div class="icon icon-logo icon-logo-full"><img src="digilms-logo.png" alt="DIGI LMS" loading="lazy" onerror="this.parentNode.classList.remove('icon-logo','icon-logo-full');this.outerHTML='<i class=&quot;fa-solid fa-graduation-cap&quot;></i>'"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">บริหาร</span><span class="w">จัดการ</span><span class="w">การเรียนรู้</span> <span class="w">(DIGI LMS)</span></h2>
+      <span class="sub">Learning Management System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-egp)" data-probe href="https://www.tpw.ac.th/miniegp/" target="_blank" rel="noopener">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/egp.svg" alt="DIGI EGP" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">บริหาร</span><span class="w">พัสดุ</span><span class="w">และ</span><span class="w">สินทรัพย์</span><span class="w">สถานศึกษา</span> <span class="w">(DIGI EGP)</span></h2>
+      <span class="sub">Digital Procurement, Inventory &amp; Asset Management</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-digi)" data-probe href="https://www.tpw.ac.th/digitools" target="_blank" rel="noopener">
+    <div class="icon icon-logo"><img src="digitools-logo.png" alt="DIGI Tools" loading="lazy" onerror="this.parentNode.classList.remove('icon-logo');this.outerHTML='<i class=&quot;fa-solid fa-toolbox&quot;></i>'"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">เครื่องมือ</span><span class="w">จัดการ</span><span class="w">ภาพ</span><span class="w">และ</span><span class="w">เอกสาร</span> <span class="w">(DIGI Tools)</span></h2>
+      <span class="sub">Image &amp; Document Tools</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-server)" id="serverCard" data-probe href="http://125.27.30.113/monitor/login.php" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/server.svg" alt="TPW Server" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">ศูนย์ควบคุม</span> <span class="w">Server</span></h2>
+      <span class="sub">TPW Server</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-store)" href="https://www.tpw.ac.th/pos/pos" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/store.svg" alt="Online Welfare Store" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">สวัสดิการ</span><span class="w">ร้านค้า</span><span class="w">ออนไลน์</span></h2>
+      <span class="sub">Online Welfare Store System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-ruijie)" href="https://cloud-as.ruijienetworks.com/sso/login?service=https%3A%2F%2Fcloud-as.ruijienetworks.com%2Fwebproxy%2Fsso%2Fback%3Frewrite%3Doff%26back%3Dhttps%253A%252F%252Fcloud-as.ruijienetworks.com%252Fmacc5%252FadminIntl%252F%2523%252Ftheme-gateway" target="_blank" rel="noopener">
+    <div class="icon icon-logo"><img src="ruijie-logo.svg" alt="Ruijie" loading="lazy" onerror="this.parentNode.classList.remove('icon-logo');this.outerHTML='<i class=&quot;fa-solid fa-wifi&quot;></i>'"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">พิสูจน์</span><span class="w">ตัวตน</span><span class="w">ระบบ</span> <span class="w">Internet</span></h2>
+      <span class="sub">Ruijie Cloud Internet Authentication</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+</nav>
+
+<footer class="footer">
+  <span class="ver">VERSION 5</span><br>
+  Developed with <span class="heart">&hearts;</span> by Kittisak
+</footer>
+
+</div>
+
+<div class="modal-bg" id="offlineModal">
+  <div class="modal-box">
+    <div class="m-icon"><i class="fa-solid fa-server"></i></div>
+    <h3><span class="w">ขณะนี้</span> <span class="w">Server</span> <span class="w">หยุด</span><span class="w">ให้บริการ</span></h3>
+    <p>Server Offline<br><span class="w">ไม่สามารถ</span><span class="w">เชื่อมต่อ</span><span class="w">กับ</span> <span class="w">Server</span> <span class="w">ได้</span><span class="w">ใน</span><span class="w">ขณะนี้</span> <span class="w">กรุณา</span><span class="w">ลองใหม่</span><span class="w">อีกครั้ง</span><span class="w">ภายหลัง</span></p>
+    <button type="button" id="offlineClose">ตกลง</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // การ์ดที่มี data-probe จะถูกเช็คสถานะ server ก่อนเปิดลิงก์
+  var cards = document.querySelectorAll('[data-probe]');
+  var modal = document.getElementById('offlineModal');
+  var close = document.getElementById('offlineClose');
+  if(!cards.length || !modal || !close) return;
+
+  var TIMEOUT = 6000;
+
+  function showModal(){ modal.classList.add('show'); }
+  function hideModal(){ modal.classList.remove('show'); }
+
+  close.addEventListener('click', hideModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) hideModal(); });
+
+  // ตรวจสอบว่า server ตอบสนองหรือไม่ (opaque request, ไม่ต้องมี CORS)
+  function probe(url){
+    return new Promise(function(resolve){
+      var done = false;
+      var timer = setTimeout(function(){
+        if(!done){ done = true; resolve(false); }
+      }, TIMEOUT);
+
+      fetch(url, { mode:'no-cors', cache:'no-store' })
+        .then(function(){
+          if(!done){ done = true; clearTimeout(timer); resolve(true); }
+        })
+        .catch(function(){
+          if(!done){ done = true; clearTimeout(timer); resolve(false); }
+        });
+    });
+  }
+
+  Array.prototype.forEach.call(cards, function(card){
+  card.addEventListener('click', async function(e){
+    var url = card.getAttribute('href');
+
+    // ถ้าหน้าเว็บเป็น https แต่ลิงก์เป็น http เบราว์เซอร์จะบล็อกการตรวจสอบ
+    // (mixed content) จึงข้ามการเช็คเพื่อไม่ให้แจ้งเตือนผิดพลาด
+    var mixed = location.protocol === 'https:' && url.indexOf('http://') === 0;
+    if(mixed) return;
+
+    e.preventDefault();
+    if(card.classList.contains('checking')) return;
+    card.classList.add('checking');
+
+    // iPhone/iPad (Safari) จะบล็อก window.open ที่เรียกหลัง await
+    // จึงต้องเปิดแท็บใหม่ทันทีตอนกด แล้วค่อยพาไปยังลิงก์หลังเช็คเสร็จ
+    var win = null;
+    try{ win = window.open('', '_blank'); }catch(_){}
+    if(win){
+      try{
+        // แสดงวงกลมหมุน (ไม่มีข้อความ) ระหว่างรอเข้าเว็บ
+        win.document.title = ' ';
+        win.document.body.innerHTML =
+          '<style>html,body{margin:0;height:100%;background:#fff}' +
+          'body{display:flex;align-items:center;justify-content:center}' +
+          '.s{width:42px;height:42px;border:4px solid #e3e6ea;border-top-color:#155dfc;' +
+          'border-radius:50%;animation:r .8s linear infinite}' +
+          '@keyframes r{to{transform:rotate(360deg)}}</style><div class="s"></div>';
+      }catch(_){}
+    }
+
+    var ok = await probe(url);
+
+    card.classList.remove('checking');
+
+    if(ok){
+      if(win && !win.closed){
+        try{ win.opener = null; }catch(_){}
+        win.location.href = url;
+      }else{
+        // เปิดแท็บใหม่ไม่ได้ (เช่นโดนบล็อก) ให้เปิดในหน้าเดิมแทน
+        location.href = url;
+      }
+    }else{
+      if(win && !win.closed){ try{ win.close(); }catch(_){} }
+      showModal();
+    }
+  });
+  });
+})();
+
+/* ---------- Update App : ล้างแคชและโหลดเวอร์ชันล่าสุดจาก GitHub ---------- */
+(function(){
+  var chip = document.getElementById('updateApp');
+  var txt  = document.getElementById('updateAppTxt');
+  if(!chip) return;
+
+  // รอไม่เกิน ms มิลลิวินาที กันขั้นตอนใดค้างจนปุ่มไม่ไปต่อ
+  function limit(p, ms){
+    return Promise.race([
+      Promise.resolve(p).catch(function(){}),
+      new Promise(function(res){ setTimeout(res, ms); })
+    ]);
+  }
+
+  async function doUpdate(){
+    if(chip.classList.contains('busy')) return;
+    chip.classList.add('busy');
+    txt.textContent = 'กำลังอัปเดต...';
+
+    try{
+      // 1) ยกเลิก Service Worker ทั้งหมด (ถ้ามี)
+      if('serviceWorker' in navigator){
+        var regs = await limit(navigator.serviceWorker.getRegistrations(), 2500);
+        if(regs && regs.length){
+          await limit(Promise.all(regs.map(function(r){ return r.unregister(); })), 2500);
+        }
+      }
+
+      // 2) ล้าง Cache Storage ของ PWA ทั้งหมด (ถ้ามี)
+      if('caches' in window){
+        var keys = await limit(caches.keys(), 2500);
+        if(keys && keys.length){
+          await limit(Promise.all(keys.map(function(k){ return caches.delete(k); })), 2500);
+        }
+      }
+
+      // 3) บังคับเบราว์เซอร์ดึงไฟล์ล่าสุดของหน้านี้ รูปไอคอน และ manifest
+      //    (แคชปกติของเบราว์เซอร์/CDN เป็นเหตุให้ไอคอนหรือสไตล์ใหม่ไม่ขึ้น)
+      var urls = [location.href.split('#')[0].split('?')[0]];
+      Array.prototype.forEach.call(document.querySelectorAll('img[src], link[rel="manifest"], link[rel="stylesheet"][href]'), function(el){
+        var u = el.getAttribute('src') || el.getAttribute('href');
+        if(u && u.indexOf('data:') !== 0) urls.push(new URL(u, location.href).href);
+      });
+      await limit(Promise.all(urls.map(function(u){
+        return fetch(u, { cache:'reload', credentials:'same-origin' }).catch(function(){});
+      })), 6000);
+    }catch(err){
+      console.warn('update cleanup failed:', err);
+    }
+
+    // 4) โหลดหน้าใหม่พร้อม query กันแคช (ใช้ URL เต็มของหน้านี้ ไม่พึ่ง location.origin
+    //    ซึ่งเป็น "null" เมื่อเปิดจากไฟล์ใน Safari)
+    txt.textContent = 'กำลังโหลดใหม่...';
+    var base = location.href.split('#')[0].split('?')[0];
+    location.replace(base + '?v=' + Date.now());
+  }
+
+  chip.addEventListener('click', doUpdate);
+  chip.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); doUpdate(); }
+  });
+})();
+</script>
+
+</body>
+
+</html>
