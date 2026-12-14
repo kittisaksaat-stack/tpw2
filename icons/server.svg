@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="g" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#FF8A80"/><stop offset="1" stop-color="#E5262B"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="d" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".28"/></filter>
+</defs>
+<rect width="256" height="256" rx="62" fill="url(#g)"/>
+<path d="M0 62C0 28 28 0 62 0H194C228 0 256 28 256 62V118C190 150 70 150 0 118Z" fill="url(#s)"/>
+<g fill="#fff" fill-opacity=".38"><rect x="186" y="26" width="16" height="16" rx="4"/><rect x="208" y="26" width="16" height="16" rx="4" fill-opacity=".6"/><rect x="208" y="48" width="16" height="16" rx="4" fill-opacity=".25"/></g>
+<g filter="url(#d)" transform="translate(40 40) scale(0.6875)"><path fill="#ffffff" d="M208 40H48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m-28 52a12 12 0 1 1 12-12a12 12 0 0 1-12 12m28 44H48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16m-28 52a12 12 0 1 1 12-12a12 12 0 0 1-12 12"/></g>
+</svg>
