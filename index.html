@@ -744,24 +744,11 @@ body{
 }
 
 @media (max-width:380px){
-  body{ padding-left:12px; padding-right:12px; }
   .brand h1{ font-size:19.5px; }
-  .text h2{ font-size:14px; line-height:1.3; }
-  .text span.sub{ font-size:11px; line-height:1.3; }
+  .text h2{ font-size:14.5px; }
   .chip{ padding:7px 9px; font-size:11.5px; }
   .icon{ width:42px; height:42px; font-size:17px; border-radius:12px; }
-  .card{ gap:10px; padding:11px 12px; border-radius:14px; }
-  .arrow{ width:26px; height:26px; }
-}
-
-/* กันล้นจอ: การ์ดและข้อความต้องหดได้ตามความกว้างจอเสมอ
-   (Android บางเครื่องตั้งตัวอักษรใหญ่ ทำให้คำยาวดันการ์ดเกินจอ) */
-.menu, .card{ max-width:100%; }
-.text h2, .text span.sub{ overflow-wrap:anywhere; }
-
-/* จอแคบมาก หรือผู้ใช้ตั้งตัวอักษรใหญ่: ยอมให้ตัดบรรทัดในคำไทยได้ ดีกว่าล้นออกนอกการ์ด */
-@media (max-width:340px){
-  .text .w{ white-space:normal; }
+  .card{ gap:12px; padding:13px 14px; }
 }
 
 /* จอแคบมาก (เช่น iPhone SE): ตัดชิปข้อมูลออก เหลือแต่ปุ่ม Update
@@ -770,6 +757,11 @@ body{
   .chip:not(.update-chip){ display:none; }
   .chip.update-chip{ margin-left:0; }
 }
+
+/* กันล้นจอ (Android ที่ตั้งตัวอักษรใหญ่): การ์ดหดตามจอ ไม่ดันออกนอกกรอบ */
+.menu, .card{ max-width:100%; }
+.text h2, .text span.sub{ overflow-wrap:anywhere; }
+@media (max-width:340px){ .text .w{ white-space:normal; } }
 
 /* เคารพการตั้งค่า "ลดการเคลื่อนไหว" ของระบบผู้ใช้ */
 @media (prefers-reduced-motion:reduce){
