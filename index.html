@@ -69,21 +69,21 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
   --line-2:#CFC3AE;
 
   /* สีประจำแต่ละระบบ */
-  --c-plan:#E8590C;
-  --c-attend:#0CA678;
-  --c-leave:#7048E8;
-  --c-safety:#0B7285;
-  --c-hr:#1C7ED6;
-  --c-server:#E03131;
-  --c-store:#F08C00;
-  --c-data:#AE3EC9;
+  --c-plan:#FF6A00;
+  --c-attend:#0DAE88;
+  --c-leave:#DE2A86;
+  --c-safety:#E89A00;
+  --c-hr:#4554E8;
+  --c-server:#E5262B;
+  --c-store:#0A8FE0;
+  --c-data:#A92AD6;
   --c-digi:#5B4BDB;
   --c-lms:#5B2BC4;
-  --c-ai:#D6336C;
-  --c-web:#3B5BDB;
-  --c-tfas:#8B5E3C;
-  --c-sara:#66A80F;
-  --c-egp:#5F3DC4;
+  --c-ai:#7C3AED;
+  --c-web:#2C74F0;
+  --c-tfas:#A0522D;
+  --c-sara:#22AA48;
+  --c-egp:#5E9E0A;
   --c-ruijie:#E50032;
 }
 
@@ -95,6 +95,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 html{
   -webkit-text-size-adjust:100%;
+  /* กัน Chrome บน Android ขยายตัวอักษรเอง (font boosting) จนการ์ดบวม */
+  text-size-adjust:100%;
 }
 
 body{
@@ -209,13 +211,13 @@ body{
   height:58px;
   flex-shrink:0;
   border-radius:17px;
-  background:linear-gradient(150deg,#42200E,#2A1206 60%,#1C0B03);
+  background:linear-gradient(150deg,#FF8A4C 0%,#F2541B 55%,#C9300A 100%);
   display:flex;
   align-items:center;
   justify-content:center;
-  box-shadow:0 10px 24px -8px rgba(30,10,2,.85),
-             0 0 0 1px rgba(255,170,90,.30),
-             inset 0 1px 0 rgba(255,190,120,.22);
+  box-shadow:0 10px 22px -8px rgba(140,30,0,.65),
+             0 0 0 1px rgba(255,255,255,.18),
+             inset 0 1px 0 rgba(255,255,255,.35);
   animation:bob 5s ease-in-out infinite;
 }
 
@@ -231,7 +233,7 @@ body{
   position:absolute;
   inset:0;
   border-radius:17px;
-  border:2px solid rgba(42,18,6,.75);
+  border:2px solid rgba(201,48,10,.55);
   animation:halo 3.6s ease-out infinite;
   pointer-events:none;
 }
@@ -246,8 +248,7 @@ body{
   height:35px;
   overflow:visible;
   /* เงาเข้มใต้ตัวหมวก + แสงส้มเรืองรอบๆ ให้ลอยเด่นออกจากพื้น */
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))
-         drop-shadow(0 0 9px rgba(255,138,61,.65));
+  filter:drop-shadow(0 3px 3px rgba(110,20,0,.40));
   transition:transform .35s cubic-bezier(.34,1.56,.64,1);
 }
 
@@ -276,11 +277,14 @@ body{
 }
 
 .brand p{
-  display:flex;
+  display:inline-flex;
   align-items:center;
   gap:7px;
-  margin-top:4px;
-  font-size:11.5px;
+  margin-top:6px;
+  padding:3px 11px 3px 9px;
+  border-radius:999px;
+  background:rgba(255,255,255,.55);
+  font-size:10.5px;
   font-weight:600;
   letter-spacing:1.4px;
   text-transform:uppercase;
@@ -740,11 +744,24 @@ body{
 }
 
 @media (max-width:380px){
+  body{ padding-left:12px; padding-right:12px; }
   .brand h1{ font-size:19.5px; }
-  .text h2{ font-size:14.5px; }
+  .text h2{ font-size:14px; line-height:1.3; }
+  .text span.sub{ font-size:11px; line-height:1.3; }
   .chip{ padding:7px 9px; font-size:11.5px; }
   .icon{ width:42px; height:42px; font-size:17px; border-radius:12px; }
-  .card{ gap:12px; padding:13px 14px; }
+  .card{ gap:10px; padding:11px 12px; border-radius:14px; }
+  .arrow{ width:26px; height:26px; }
+}
+
+/* กันล้นจอ: การ์ดและข้อความต้องหดได้ตามความกว้างจอเสมอ
+   (Android บางเครื่องตั้งตัวอักษรใหญ่ ทำให้คำยาวดันการ์ดเกินจอ) */
+.menu, .card{ max-width:100%; }
+.text h2, .text span.sub{ overflow-wrap:anywhere; }
+
+/* จอแคบมาก หรือผู้ใช้ตั้งตัวอักษรใหญ่: ยอมให้ตัดบรรทัดในคำไทยได้ ดีกว่าล้นออกนอกการ์ด */
+@media (max-width:340px){
+  .text .w{ white-space:normal; }
 }
 
 /* จอแคบมาก (เช่น iPhone SE): ตัดชิปข้อมูลออก เหลือแต่ปุ่ม Update
@@ -785,20 +802,19 @@ body{
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <defs>
           <linearGradient id="capTop" x1="0" y1="0" x2="0.4" y2="1">
-            <stop offset="0%" stop-color="#FFC061"/>
-            <stop offset="55%" stop-color="#FF8A3D"/>
-            <stop offset="100%" stop-color="#F2681F"/>
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#FFE6D3"/>
           </linearGradient>
           <linearGradient id="capCup" x1="0" y1="0" x2="0.2" y2="1">
-            <stop offset="0%" stop-color="#F2681F"/>
-            <stop offset="100%" stop-color="#D24E12"/>
+            <stop offset="0%" stop-color="#FFE2CC"/>
+            <stop offset="100%" stop-color="#FFC7A1"/>
           </linearGradient>
         </defs>
         <path d="M28 48 V66 C28 66 37 74 50 74 C63 74 72 66 72 66 V48 L50 59 Z" fill="url(#capCup)"/>
         <path d="M50 26 L84 42 L50 58 L16 42 Z" fill="url(#capTop)"/>
         <g class="tassel">
-          <path d="M84 42 V63" stroke="#FF9A47" stroke-width="3.6" stroke-linecap="round" fill="none"/>
-          <circle cx="84" cy="68" r="4.6" fill="#FFB454"/>
+          <path d="M84 42 V63" stroke="#FFD34D" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+          <circle cx="84" cy="68" r="4.6" fill="#FFC21F"/>
         </g>
       </svg>
     </div>
@@ -824,13 +840,95 @@ body{
 <nav class="menu">
 
   <a class="card" style="--c:var(--c-web)" data-probe href="https://www.tpw.ac.th/" target="_blank" rel="noopener">
-    <div class="icon"><i class="fa-solid fa-globe"></i></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/web.svg" alt="School Website" loading="lazy" decoding="async"></div>
     <div class="text">
       <h2><span class="w">เว็บไซต์</span><span class="w">โรงเรียน</span> <span class="w">(SchoolCMS)</span></h2>
       <span class="sub">School Website</span>
     </div>
     <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
   </a>
+
+  <a class="card" style="--c:var(--c-tfas)" data-probe href="https://www.tpw.ac.th/tfas/" target="_blank" rel="noopener">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/tfas.svg" alt="TFaS" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">ลงเวลา</span><span class="w">ปฏิบัติงาน</span><span class="w">ด้วย</span><span class="w">ใบหน้า</span> <span class="w">(TFaS)</span></h2>
+      <span class="sub">Face Recognition Time Attendance System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-sara)" href="https://www.edunexone.com/sara" target="_blank" rel="noopener">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/sara.svg" alt="SARA" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">สารบรรณ</span><span class="w">อิเล็กทรอนิกส์</span><span class="w">อัจฉริยะ</span> <span class="w">(SARA)</span></h2>
+      <span class="sub">Smart Administrative &amp; Routing Application</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-plan)" href="https://script.google.com/a/macros/nongjok.ac.th/s/AKfycbxNDMDe8Cp8WYuo08rYrvCJbmbBevPND0dp2wRLxA6tQTNT-AfZWCSvlyejxTQ6VCo0Zw/exec" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/plan.svg" alt="Project Management" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">แผนงาน</span><span class="w">และ</span><span class="w">โครงการ</span></h2>
+      <span class="sub">Project Management System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-attend)" href="https://script.google.com/macros/s/AKfycbwthQWsTmnOM_Y9gXFHZa2xbWZs40rSqxDHfk7E-grZkOd1RMKIY0VFUy4TImNXgTPpsQ/exec" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/attend.svg" alt="Student Time Attendance" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">เช็คเวลา</span><span class="w">มาเรียน</span><span class="w">ของ</span><span class="w">นักเรียน</span></h2>
+      <span class="sub">Student Time Attendance</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-leave)" href="https://script.google.com/macros/s/AKfycbwJj_SYHR7y9Hi8KLzCq91LDaucroUg2HMiyMoQyPZ3oU1yws3AiEHXsQ6wHVnu6zb-JA/exec" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/leave.svg" alt="Leave System" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">การลา</span><span class="w">และ</span><span class="w">ขออนุญาต</span><span class="w">ออก</span><span class="w">นอกสถานที่</span></h2>
+      <span class="sub">Leave &amp; Off-Site Permission System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-ai)" href="https://script.google.com/macros/s/AKfycbwgdhONRBC9Zfpq56c-ROkUNbdg3X1fMb3GOp5ydO9YWLJ7TnR3q8jTr5TszUyXteP8/exec" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/ai.svg" alt="AI Auto-Scheduling" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">จัดตารางสอน</span><span class="w">อัตโนมัติ</span><span class="w">ด้วย</span> <span class="w">AI</span></h2>
+      <span class="sub">AI Auto-Scheduling System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-safety)" href="https://script.google.com/macros/s/AKfycbwuAQJCUEGq04f6brBtPFwHVrH7Kh9LXvDxy-nyk0KuK61v4AXwDP-8qX3Y1y5WI62bIQ/exec" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/safety.svg" alt="School Safety" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">เฝ้าระวัง</span><span class="w">และ</span><span class="w">แจ้งเตือน</span><span class="w">ความปลอดภัย</span><span class="w">ใน</span><span class="w">สถานศึกษา</span></h2>
+      <span class="sub">School Safety Monitoring &amp; Alert System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-hr)" href="https://script.google.com/macros/s/AKfycbyQgwz2-VlrZPWU0EZeo8kyXflR_w_BysrwU7MgOWfUyXD0PmyAvxDiohbC4vbpU-6h/exec" target="_blank">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/hr.svg" alt="HR System" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">สารสนเทศ</span><span class="w">บริหาร</span><span class="w">งานบุคคล</span></h2>
+      <span class="sub">Human Resource Information System</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-data)" href="https://script.google.com/macros/s/AKfycbw-7_4fJyuQtWwlcD7BHe00yrdbULNMluTkxYH4ooj4rTj1ddecNkzU6lONNR5b3e_iqg/exec" target="_blank" rel="noopener">
+    <div class="icon icon-logo icon-logo-full"><img src="icons/drive.svg" alt="TPW School Drive" loading="lazy" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">ระบบ</span><span class="w">บริหาร</span><span class="w">จัดการ</span><span class="w">คลังข้อมูล</span></h2>
+      <span class="sub">TPW School Drive</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
   <a class="card" style="--c:var(--c-lms)" data-probe href="https://www.tpw.ac.th/digilms" target="_blank" rel="noopener">
     <div class="icon icon-logo icon-logo-full"><img src="digilms-logo.png" alt="DIGI LMS" loading="lazy" onerror="this.parentNode.classList.remove('icon-logo','icon-logo-full');this.outerHTML='<i class=&quot;fa-solid fa-graduation-cap&quot;></i>'"></div>
     <div class="text">
@@ -840,83 +938,11 @@ body{
     <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
   </a>
 
-  <a class="card" style="--c:var(--c-tfas)" data-probe href="https://www.tpw.ac.th/tfas/" target="_blank" rel="noopener">
-    <div class="icon"><!-- ไอคอนสแกนใบหน้า: กรอบมุม + ใบหน้า (FA Free ไม่มีไอคอนนี้) --><svg width="1.4em" height="1.4em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="5"/><path d="M10 13.2c.6.6 1.2.8 2 .8s1.4-.2 2-.8"/><line x1="10.2" y1="10.6" x2="10.2" y2="10.6"/><line x1="13.8" y1="10.6" x2="13.8" y2="10.6"/></svg></div>
-    <div class="text">
-      <h2><span class="w">ระบบ</span><span class="w">ลงเวลา</span><span class="w">ปฏิบัติงาน</span><span class="w">ด้วย</span><span class="w">ใบหน้า</span> <span class="w">(TFaS)</span></h2>
-      <span class="sub">Face Recognition Time Attendance System</span>
-    </div>
-    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
-  </a>
-
-  <a class="card" style="--c:var(--c-sara)" href="https://www.edunexone.com/sara" target="_blank" rel="noopener">
-    <div class="icon"><i class="fa-solid fa-envelope-open-text"></i></div>
-    <div class="text">
-      <h2><span class="w">ระบบ</span><span class="w">สารบรรณ</span><span class="w">อิเล็กทรอนิกส์</span><span class="w">อัจฉริยะ</span> <span class="w">(SARA)</span></h2>
-      <span class="sub">Smart Administrative &amp; Routing Application</span>
-    </div>
-    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
-  </a>
-
-  <a class="card" style="--c:var(--c-plan)" href="https://script.google.com/a/macros/nongjok.ac.th/s/AKfycbxNDMDe8Cp8WYuo08rYrvCJbmbBevPND0dp2wRLxA6tQTNT-AfZWCSvlyejxTQ6VCo0Zw/exec" target="_blank">
-    <div class="icon"><i class="fa-solid fa-diagram-project"></i></div>
-    <div class="text">
-      <h2><span class="w">ระบบ</span><span class="w">แผนงาน</span><span class="w">และ</span><span class="w">โครงการ</span></h2>
-      <span class="sub">Project Management System</span>
-    </div>
-    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
-  </a>
-
   <a class="card" style="--c:var(--c-egp)" data-probe href="https://www.tpw.ac.th/miniegp/" target="_blank" rel="noopener">
-    <div class="icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/egp.svg" alt="DIGI EGP" loading="lazy" decoding="async"></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">บริหาร</span><span class="w">พัสดุ</span><span class="w">และ</span><span class="w">สินทรัพย์</span><span class="w">สถานศึกษา</span> <span class="w">(DIGI EGP)</span></h2>
       <span class="sub">Digital Procurement, Inventory &amp; Asset Management</span>
-    </div>
-    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
-  </a>
-
-  <a class="card" style="--c:var(--c-attend)" href="https://script.google.com/macros/s/AKfycbwthQWsTmnOM_Y9gXFHZa2xbWZs40rSqxDHfk7E-grZkOd1RMKIY0VFUy4TImNXgTPpsQ/exec" target="_blank">
-    <div class="icon"><i class="fa-solid fa-user-clock"></i></div>
-    <div class="text">
-      <h2><span class="w">ระบบ</span><span class="w">เช็คเวลา</span><span class="w">มาเรียน</span><span class="w">ของ</span><span class="w">นักเรียน</span></h2>
-      <span class="sub">Student Time Attendance</span>
-    </div>
-    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
-  </a>
-
-  <a class="card" style="--c:var(--c-leave)" href="https://script.google.com/macros/s/AKfycbwJj_SYHR7y9Hi8KLzCq91LDaucroUg2HMiyMoQyPZ3oU1yws3AiEHXsQ6wHVnu6zb-JA/exec" target="_blank">
-    <div class="icon"><i class="fa-solid fa-file-signature"></i></div>
-    <div class="text">
-      <h2><span class="w">ระบบ</span><span class="w">การลา</span><span class="w">และ</span><span class="w">ขออนุญาต</span><span class="w">ออก</span><span class="w">นอกสถานที่</span></h2>
-      <span class="sub">Leave &amp; Off-Site Permission System</span>
-    </div>
-    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
-  </a>
-
-  <a class="card" style="--c:var(--c-ai)" href="https://script.google.com/macros/s/AKfycbwgdhONRBC9Zfpq56c-ROkUNbdg3X1fMb3GOp5ydO9YWLJ7TnR3q8jTr5TszUyXteP8/exec" target="_blank">
-    <div class="icon"><i class="fa-solid fa-calendar-days"></i></div>
-    <div class="text">
-      <h2><span class="w">ระบบ</span><span class="w">จัดตารางสอน</span><span class="w">อัตโนมัติ</span><span class="w">ด้วย</span> <span class="w">AI</span></h2>
-      <span class="sub">AI Auto-Scheduling System</span>
-    </div>
-    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
-  </a>
-
-  <a class="card" style="--c:var(--c-safety)" href="https://script.google.com/macros/s/AKfycbwuAQJCUEGq04f6brBtPFwHVrH7Kh9LXvDxy-nyk0KuK61v4AXwDP-8qX3Y1y5WI62bIQ/exec" target="_blank">
-    <div class="icon"><i class="fa-solid fa-tower-broadcast"></i></div>
-    <div class="text">
-      <h2><span class="w">ระบบ</span><span class="w">เฝ้าระวัง</span><span class="w">และ</span><span class="w">แจ้งเตือน</span><span class="w">ความปลอดภัย</span><span class="w">ใน</span><span class="w">สถานศึกษา</span></h2>
-      <span class="sub">School Safety Monitoring &amp; Alert System</span>
-    </div>
-    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
-  </a>
-
-  <a class="card" style="--c:var(--c-hr)" href="https://script.google.com/macros/s/AKfycbyQgwz2-VlrZPWU0EZeo8kyXflR_w_BysrwU7MgOWfUyXD0PmyAvxDiohbC4vbpU-6h/exec" target="_blank">
-    <div class="icon"><i class="fa-solid fa-users-gear"></i></div>
-    <div class="text">
-      <h2><span class="w">ระบบ</span><span class="w">สารสนเทศ</span><span class="w">บริหาร</span><span class="w">งานบุคคล</span></h2>
-      <span class="sub">Human Resource Information System</span>
     </div>
     <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
   </a>
@@ -929,17 +955,9 @@ body{
     </div>
     <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
   </a>
-  <a class="card" style="--c:var(--c-data)" href="https://script.google.com/macros/s/AKfycbw-7_4fJyuQtWwlcD7BHe00yrdbULNMluTkxYH4ooj4rTj1ddecNkzU6lONNR5b3e_iqg/exec" target="_blank" rel="noopener">
-    <div class="icon"><i class="fa-solid fa-database"></i></div>
-    <div class="text">
-      <h2><span class="w">ระบบ</span><span class="w">บริหาร</span><span class="w">จัดการ</span><span class="w">คลังข้อมูล</span></h2>
-      <span class="sub">TPW School Drive</span>
-    </div>
-    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
-  </a>
 
   <a class="card" style="--c:var(--c-server)" id="serverCard" data-probe href="http://125.27.30.113/monitor/login.php" target="_blank">
-    <div class="icon"><i class="fa-solid fa-server"></i></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/server.svg" alt="TPW Server" loading="lazy" decoding="async"></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">ศูนย์ควบคุม</span> <span class="w">Server</span></h2>
       <span class="sub">TPW Server</span>
@@ -948,7 +966,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-store)" href="https://www.tpw.ac.th/pos/pos" target="_blank">
-    <div class="icon"><i class="fa-solid fa-store"></i></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/store.svg" alt="Online Welfare Store" loading="lazy" decoding="async"></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">สวัสดิการ</span><span class="w">ร้านค้า</span><span class="w">ออนไลน์</span></h2>
       <span class="sub">Online Welfare Store System</span>
@@ -968,7 +986,7 @@ body{
 </nav>
 
 <footer class="footer">
-  <span class="ver">VERSION 1.1</span><br>
+  <span class="ver">VERSION 5</span><br>
   Developed with <span class="heart">&hearts;</span> by Kittisak
 </footer>
 
@@ -1073,30 +1091,55 @@ body{
   var txt  = document.getElementById('updateAppTxt');
   if(!chip) return;
 
+  // รอไม่เกิน ms มิลลิวินาที กันขั้นตอนใดค้างจนปุ่มไม่ไปต่อ
+  function limit(p, ms){
+    return Promise.race([
+      Promise.resolve(p).catch(function(){}),
+      new Promise(function(res){ setTimeout(res, ms); })
+    ]);
+  }
+
   async function doUpdate(){
     if(chip.classList.contains('busy')) return;
     chip.classList.add('busy');
     txt.textContent = 'กำลังอัปเดต...';
 
     try{
-      // 1) ยกเลิก Service Worker ทั้งหมด
+      // 1) ยกเลิก Service Worker ทั้งหมด (ถ้ามี)
       if('serviceWorker' in navigator){
-        var regs = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(regs.map(function(r){ return r.unregister(); }));
+        var regs = await limit(navigator.serviceWorker.getRegistrations(), 2500);
+        if(regs && regs.length){
+          await limit(Promise.all(regs.map(function(r){ return r.unregister(); })), 2500);
+        }
       }
 
-      // 2) ล้าง Cache Storage ของ PWA ทั้งหมด
+      // 2) ล้าง Cache Storage ของ PWA ทั้งหมด (ถ้ามี)
       if('caches' in window){
-        var keys = await caches.keys();
-        await Promise.all(keys.map(function(k){ return caches.delete(k); }));
+        var keys = await limit(caches.keys(), 2500);
+        if(keys && keys.length){
+          await limit(Promise.all(keys.map(function(k){ return caches.delete(k); })), 2500);
+        }
       }
+
+      // 3) บังคับเบราว์เซอร์ดึงไฟล์ล่าสุดของหน้านี้ รูปไอคอน และ manifest
+      //    (แคชปกติของเบราว์เซอร์/CDN เป็นเหตุให้ไอคอนหรือสไตล์ใหม่ไม่ขึ้น)
+      var urls = [location.href.split('#')[0].split('?')[0]];
+      Array.prototype.forEach.call(document.querySelectorAll('img[src], link[rel="manifest"], link[rel="stylesheet"][href]'), function(el){
+        var u = el.getAttribute('src') || el.getAttribute('href');
+        if(u && u.indexOf('data:') !== 0) urls.push(new URL(u, location.href).href);
+      });
+      await limit(Promise.all(urls.map(function(u){
+        return fetch(u, { cache:'reload', credentials:'same-origin' }).catch(function(){});
+      })), 6000);
     }catch(err){
       console.warn('update cleanup failed:', err);
     }
 
-    // 3) โหลดหน้าใหม่พร้อม query กันแคชของเบราว์เซอร์/CDN
+    // 4) โหลดหน้าใหม่พร้อม query กันแคช (ใช้ URL เต็มของหน้านี้ ไม่พึ่ง location.origin
+    //    ซึ่งเป็น "null" เมื่อเปิดจากไฟล์ใน Safari)
     txt.textContent = 'กำลังโหลดใหม่...';
-    location.replace(location.origin + location.pathname + '?v=' + Date.now());
+    var base = location.href.split('#')[0].split('?')[0];
+    location.replace(base + '?v=' + Date.now());
   }
 
   chip.addEventListener('click', doUpdate);
