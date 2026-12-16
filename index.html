@@ -50,6 +50,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet"
@@ -86,6 +87,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
   --c-egp:#5E9E0A;
   --c-stc:#0F4FC8;
   --c-ruijie:#E50032;
+  --c-workspace:#4285F4;
 }
 
 *{
@@ -360,6 +362,15 @@ body{
 }
 
 .chip.update-chip i{ color:#7DE0F0; }
+.chip.copy-chip{
+  appearance:none;
+  font-family:inherit;
+  cursor:pointer;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.chip.copy-chip:hover{transform:translateY(-2px);}
+.chip.copy-chip.copied{background:#E8F7EE;border-color:#B7E4C7;color:#16834A;}
+.chip.copy-chip.copied i{color:#16834A;}
 
 .chip.update-chip:hover{
   background:#1189A8;
@@ -476,6 +487,8 @@ body{
 .card:nth-child(14){animation-delay:.88s;}
 .card:nth-child(15){animation-delay:.94s;}
 .card:nth-child(16){animation-delay:1s;}
+.card:nth-child(17){animation-delay:1.06s;}
+.card:nth-child(18){animation-delay:1.12s;}
 
 /* ไอคอนแบบโลโก้แบรนด์ (เช่น Ruijie): พื้นขาวให้โลโก้สีแดงเห็นชัด */
 .icon.icon-logo{
@@ -495,6 +508,12 @@ body{
   padding:0;
   overflow:hidden;
 }
+.icon.icon-google{
+  background:#fff;
+  border:1px solid #D8E5F8;
+  box-shadow:0 5px 12px -5px rgba(66,133,244,.35),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.icon.icon-google img{display:block;width:82%;height:82%;object-fit:contain;}
 
 .icon{
   position:relative;
@@ -779,6 +798,212 @@ body{
    (แท็ก wbr ใช้ไม่ได้ผล เพราะมันแค่เพิ่มจุดตัด ไม่ได้ห้ามตัดที่อื่น) */
 .w{ white-space:nowrap; }
 
+/* ---------- Calm, responsive dashboard polish ---------- */
+.container{ max-width:1120px; }
+.header{ animation:riseIn .5s cubic-bezier(.22,1,.36,1) both; }
+.header::before{ animation:drift 15s ease-in-out infinite alternate; }
+.header::after{ width:200%; animation:ribbon 22s linear infinite; }
+.brand-mark{ animation:bob 5s ease-in-out infinite; }
+.brand-mark::after{ animation:halo 3.6s ease-out infinite; }
+.tassel{ animation:swing 3.4s ease-in-out infinite; }
+.live-dot::after{ animation:ping 2s cubic-bezier(0,0,.2,1) infinite; }
+.section-label{ animation:riseIn .5s cubic-bezier(.22,1,.36,1) both .08s; }
+.card{
+  opacity:0;
+  animation:riseIn .5s cubic-bezier(.22,1,.36,1) forwards;
+  background:linear-gradient(145deg,#fff 0%,color-mix(in srgb,var(--c) 5%,#fff) 100%);
+  border-left-width:4px;
+  border-radius:18px;
+  min-height:76px;
+  padding:10px 12px;
+  margin:0;
+}
+.menu{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:12px;
+}
+.menu > .card{ height:100%; }
+.icon{ width:42px; height:42px; flex:0 0 42px; }
+.icon.icon-logo img{ width:100%; height:100%; object-fit:contain; }
+.arrow{ width:30px; height:30px; }
+.footer{ animation:riseIn .5s cubic-bezier(.22,1,.36,1) both 1.15s; }
+.icon{ width:48px; height:48px; border-radius:14px; }
+.text h2{ font-size:16px; }
+.text span.sub{ font-size:12px; }
+.card:focus-visible, .chip.update-chip:focus-visible, .modal-box button:focus-visible{
+  outline:3px solid #155eef;
+  outline-offset:3px;
+}
+@media (min-width:900px){
+  body{ padding:36px 28px calc(42px + env(safe-area-inset-bottom)); }
+  .header{ padding:30px 32px 25px; border-radius:26px; }
+  .menu{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .section-label{ margin-top:34px; }
+}
+@media (max-width:640px){
+  .container{ max-width:520px; }
+  body{ padding:16px 14px calc(24px + env(safe-area-inset-bottom)); }
+  .header{ padding:22px 18px 18px; border-radius:20px; }
+  .info{ flex-wrap:wrap; }
+  .chip.update-chip{ margin-left:auto; }
+  .menu{ grid-template-columns:1fr; gap:10px; }
+  .card{ min-height:70px; padding:9px 11px; }
+}
+@media (max-width:380px){
+  .header{ padding:18px 15px 16px; }
+  .brand{ gap:11px; }
+  .brand-mark{ width:50px; height:50px; border-radius:15px; }
+  .brand h1{ font-size:18px; }
+  .icon{ width:38px; height:38px; flex-basis:38px; }
+  .card{ gap:10px; padding:8px 10px; }
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}
+
+/* ---------- Layout matched to the supplied reference ---------- */
+.container{ max-width:1140px; }
+body{ padding:30px 32px calc(34px + env(safe-area-inset-bottom)); }
+.header{
+  width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);margin-top:-30px;
+  border-radius:0 0 25px 25px;padding:22px 32px 22px;min-height:190px;
+  background:#FFF9F1;
+  background-image:radial-gradient(ellipse 70% 90% at 100% 10%,rgba(255,229,185,.5),transparent 68%),linear-gradient(145deg,#FFFDF9,#FFF4E5);
+  border:1px solid rgba(229,137,49,.2);
+  box-shadow:0 14px 34px -22px rgba(166,93,32,.35);
+}
+.header::after{ display:none; }
+.brand-mark{ width:68px;height:68px;border-radius:17px; }
+.brand-mark{
+  padding:3px;background:#fff;overflow:hidden;
+  box-shadow:0 10px 22px -8px rgba(140,30,0,.5),0 0 0 1px rgba(255,255,255,.45);
+}
+.brand-mark img{ display:block;width:100%;height:100%;object-fit:cover;border-radius:13px; }
+.brand-mark,.brand-mark::after{animation:none;}
+.brand-mark::after{display:none;}
+.brand-mark{animation:logoFloat 5s ease-in-out infinite;}
+@keyframes logoFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-2px);}
+}
+.header{ isolation:isolate; }
+.header-photo{
+  position:absolute;z-index:0;top:0;right:0;bottom:36px;width:51%;
+  background:url("images/tpw-campus-header-clean.jpg") center 62% / cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 12%,#000 33%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 12%,#000 33%);
+  pointer-events:none;
+}
+.header-photo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,253,249,.52) 0%,rgba(255,253,249,.28) 24%,rgba(255,253,249,0) 62%);
+}
+.brand h1{ color:#4A1806; }
+.brand p{ color:#fff;background:#F58214;border:0;padding:4px 12px;border-radius:999px;letter-spacing:.5px; }
+.brand p .live-dot{width:8px;height:8px;background:#16A765;box-shadow:0 0 0 1px rgba(255,255,255,.95),0 0 5px rgba(22,167,101,.38);}
+.brand p .live-dot::after{background:#16A765;}
+.brand-subline{display:block;margin-top:4px;color:#8B3213;font-size:14px;font-weight:600;line-height:1.2;}
+.brand>div:nth-child(2){max-width:56%;}
+.info{position:relative;z-index:1;margin-top:14px;padding-top:0;border-top:0;gap:10px;}
+.chip:not(.update-chip){width:48px;height:46px;justify-content:center;padding:0;border:1px solid rgba(255,255,255,.95);border-radius:14px;background:rgba(255,255,255,.92);color:#F37A1B;box-shadow:0 5px 12px -9px rgba(94,50,16,.6);}
+.chip:not(.update-chip) i{font-size:19px;color:#F37A1B;}
+.chip:not(.update-chip) .chip-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.chip.update-chip{
+  position:relative;display:inline-flex;align-items:center;gap:9px;margin-left:auto;
+  min-height:34px;padding:6px 14px;border:1px solid #fff;border-radius:999px;
+  color:#fff;background:linear-gradient(180deg,#FF941B 0%,#F66A0B 100%);
+  box-shadow:0 5px 13px -8px rgba(151,61,5,.6);
+  font-size:12px;font-weight:700;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.chip.update-chip i{
+  color:#fff;font-size:13px;
+}
+.chip.update-chip:hover{transform:translateY(-1px);background:linear-gradient(180deg,#FFA12C 0%,#F87413 100%);box-shadow:0 7px 16px -9px rgba(151,61,5,.7);}
+.chip.update-chip:active{transform:translateY(0);box-shadow:0 2px 7px -4px rgba(151,61,5,.6);}
+.chip.update-chip.busy{cursor:progress;opacity:.88;}
+.chip.update-chip.busy:hover{transform:none;}
+.header-wave{position:absolute;z-index:0;left:-3%;right:-3%;bottom:-1px;height:37px;background:linear-gradient(100deg,#FFB62A 0%,#FF8B05 52%,#F15B24 100%);border-radius:54% 46% 0 0 / 32% 27% 0 0;pointer-events:none;}
+.header-wave::before{content:"";position:absolute;top:-7px;left:0;right:0;height:12px;border-radius:50%;border-top:2px solid rgba(255,255,255,.8);}
+.section-label{align-items:center;gap:10px;margin:14px 2px 12px;font-size:18px;color:#35271E;}
+.section-label::before{display:none;}
+.section-label::after{display:none;}
+.menu-heading-icon{
+  display:flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;
+  border-radius:9px;background:#FF8A16;color:#fff;font-size:16px;
+  box-shadow:0 4px 10px -6px rgba(216,98,18,.7);
+}
+.menu{ grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
+.card{
+  align-items:center;min-height:84px;height:100%;padding:10px 13px;gap:12px;margin:0;
+  background:linear-gradient(105deg,color-mix(in srgb,var(--c) 4%,#fff) 0%,#fff 48%);
+  border:1px solid color-mix(in srgb,var(--c) 27%,var(--line));
+  border-left:7px solid var(--c);border-radius:20px;
+  box-shadow:0 5px 12px -8px rgba(33,30,26,.22);
+}
+.card::before{ background:linear-gradient(100deg,color-mix(in srgb,var(--c) 16%,#fff),transparent 75%); }
+.card:hover{ transform:translateY(-2px);border-color:var(--c);border-left-color:var(--c);box-shadow:0 12px 22px -14px color-mix(in srgb,var(--c) 62%,transparent),0 4px 8px rgba(33,30,26,.09); }
+.icon{ width:56px;height:56px;flex:0 0 56px;border-radius:16px; }
+.icon.icon-logo img{ width:100%;height:100%;object-fit:contain; }
+.card:hover .icon{ transform:scale(1.04); }
+.text h2{ font-size:16px;line-height:1.3; }
+.text span.sub{ font-size:12px;line-height:1.25; }
+.arrow{ width:34px;height:34px;border-radius:12px;font-size:14px; }
+.footer{
+  width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);margin-top:14px;
+  padding:4px 18px calc(3px + env(safe-area-inset-bottom));
+  background:transparent;border:0;line-height:1.5;
+}
+@media (max-width:900px){
+  .menu{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:640px){
+  body{ padding:16px 14px 0; }
+  .header{ margin-top:-16px;padding:20px 18px 18px;border-radius:0 0 20px 20px; }
+  .header-photo{
+    position:absolute;top:0;right:0;bottom:30px;z-index:0;
+    width:54%;height:auto;margin:0;border:0;border-radius:0 0 20px 0;background-position:center 54%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 25%,#000 58%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 25%,#000 58%);
+  }
+  .brand>div:nth-child(2){max-width:205px;}
+  .header-wave{height:30px;}
+  .info{margin-top:17px;gap:8px;flex-wrap:wrap;}
+  .chip:not(.update-chip){width:44px;height:42px;}
+  .chip.update-chip{min-height:34px;padding:6px 12px;}
+  .menu{ grid-template-columns:1fr;gap:10px; }
+  .card{ min-height:72px;height:auto;padding:8px 10px;gap:10px; }
+  .icon{ width:48px;height:48px;flex-basis:48px; }
+}
+@media (min-width:900px){
+  .header{
+    width:100%;
+    margin-left:0;
+    margin-right:0;
+    margin-top:-36px;
+    min-height:174px;
+    padding:18px 18px 18px;
+  }
+  .header-photo{
+    right:0;
+    width:51%;
+    bottom:32px;
+  }
+}
+body{padding-bottom:0;}
+@media (max-width:380px){
+  .header{ padding:18px 15px 16px; }
+  .brand{ gap:11px; }
+  .brand-mark{ width:50px;height:50px;border-radius:15px; }
+  .brand-mark img{ border-radius:11px; }
+  .brand h1{ font-size:18px; }
+  .header-photo{ bottom:28px;width:50%; }
+  .brand-subline{font-size:12px;}
+  .icon{ width:48px;height:48px;flex-basis:48px; }
+  .card{ gap:10px;padding:9px 10px; }
+}
+
 </style>
 
 </head>
@@ -791,44 +1016,37 @@ body{
 
   <div class="brand">
     <div class="brand-mark">
-      <!-- หมวกครุย: พู่ด้านขวาแกว่งไปมา -->
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <defs>
-          <linearGradient id="capTop" x1="0" y1="0" x2="0.4" y2="1">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="100%" stop-color="#FFE6D3"/>
-          </linearGradient>
-          <linearGradient id="capCup" x1="0" y1="0" x2="0.2" y2="1">
-            <stop offset="0%" stop-color="#FFE2CC"/>
-            <stop offset="100%" stop-color="#FFC7A1"/>
-          </linearGradient>
-        </defs>
-        <path d="M28 48 V66 C28 66 37 74 50 74 C63 74 72 66 72 66 V48 L50 59 Z" fill="url(#capCup)"/>
-        <path d="M50 26 L84 42 L50 58 L16 42 Z" fill="url(#capTop)"/>
-        <g class="tassel">
-          <path d="M84 42 V63" stroke="#FFD34D" stroke-width="3.6" stroke-linecap="round" fill="none"/>
-          <circle cx="84" cy="68" r="4.6" fill="#FFC21F"/>
-        </g>
-      </svg>
+      <img src="images/tpw-school-logo.jpg" alt="ตราโรงเรียนทุ่งโพวิทยา" width="58" height="58" decoding="async" fetchpriority="high">
     </div>
     <div>
       <h1><span class="w">โรงเรียน</span><span class="w">ทุ่งโพวิทยา</span></h1>
       <p><span class="live-dot"></span>Digital School Platform</p>
+      <span class="brand-subline">TPW Smart School</span>
     </div>
   </div>
+
+  <div class="header-photo" role="img" aria-label="ภาพอาคารโรงเรียนทุ่งโพวิทยาท่ามกลางสวน"></div>
 
   <div class="info">
     <span class="chip" title="Mobile Friendly"><i class="fa-solid fa-mobile-screen"></i><span class="chip-label">Mobile Friendly</span></span>
     <span class="chip" title="Cloud"><i class="fa-solid fa-cloud"></i><span class="chip-label">Cloud</span></span>
     <span class="chip" title="Secure"><i class="fa-solid fa-shield-halved"></i><span class="chip-label">Secure</span></span>
-    <span class="chip update-chip" id="updateApp" role="button" tabindex="0" title="ล้างแคชและโหลดเวอร์ชันล่าสุด">
-      <i class="fa-solid fa-rotate"></i><span id="updateAppTxt">Update App</span>
+    <button class="chip copy-chip" id="copyLink" type="button" title="คัดลอกลิงก์หน้านี้" aria-label="คัดลอกลิงก์หน้านี้">
+      <i class="fa-solid fa-link" aria-hidden="true"></i><span class="chip-label">คัดลอกลิงก์</span>
+    </button>
+    <span class="chip update-chip" id="updateApp" role="button" tabindex="0" title="ล้างแคชและโหลดแอปเวอร์ชันล่าสุด" aria-label="อัปเดตแอป">
+      <i class="fa-solid fa-rotate"></i><span id="updateAppTxt">อัปเดตแอป</span>
     </span>
   </div>
 
+  <div class="header-wave" aria-hidden="true"></div>
+
 </header>
 
-<div class="section-label"><span class="label-text"><span class="w">เมนู</span><span class="w">ระบบ</span><span class="w">ทั้งหมด</span></span></div>
+<div class="section-label">
+  <span class="menu-heading-icon" aria-hidden="true"><i class="fa-solid fa-grip"></i></span>
+  <span class="label-text"><span class="w">เมนู</span><span class="w">ระบบ</span><span class="w">ทั้งหมด</span></span>
+</div>
 
 <nav class="menu">
 
@@ -851,7 +1069,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-sara)" href="https://www.edunexone.com/sara" target="_blank" rel="noopener">
-    <div class="icon icon-logo icon-logo-full"><img src="icons/sara.png" alt="SARA" width="128" height="128" decoding="async" fetchpriority="high"></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/sara.png" alt="SARA" width="128" height="128" ></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">สารบรรณ</span><span class="w">อิเล็กทรอนิกส์</span><span class="w">อัจฉริยะ</span> <span class="w">(SARA)</span></h2>
       <span class="sub">Smart Administrative &amp; Routing Application</span>
@@ -860,7 +1078,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-stc)" data-probe href="https://www.tpw.ac.th/stc" target="_blank" rel="noopener">
-    <div class="icon icon-logo icon-logo-full"><img src="icons/stc.png" alt="DIGI STC" width="128" height="128" decoding="async" fetchpriority="high"></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/stc.png" alt="DIGI STC" width="128" height="128" ></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">ดูแล</span><span class="w">ช่วยเหลือ</span><span class="w">นักเรียน</span> <span class="w">(DIGI STC)</span></h2>
       <span class="sub">Student Care &amp; Support System</span>
@@ -869,7 +1087,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-plan)" href="https://script.google.com/a/macros/nongjok.ac.th/s/AKfycbxNDMDe8Cp8WYuo08rYrvCJbmbBevPND0dp2wRLxA6tQTNT-AfZWCSvlyejxTQ6VCo0Zw/exec" target="_blank">
-    <div class="icon icon-logo icon-logo-full"><img src="icons/plan.png" alt="Project Management" width="128" height="128" decoding="async" fetchpriority="high"></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/plan.png" alt="Project Management" width="128" height="128" ></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">แผนงาน</span><span class="w">และ</span><span class="w">โครงการ</span></h2>
       <span class="sub">Project Management System</span>
@@ -878,7 +1096,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-attend)" href="https://script.google.com/macros/s/AKfycbwthQWsTmnOM_Y9gXFHZa2xbWZs40rSqxDHfk7E-grZkOd1RMKIY0VFUy4TImNXgTPpsQ/exec" target="_blank">
-    <div class="icon icon-logo icon-logo-full"><img src="icons/attend.png" alt="Student Time Attendance" width="128" height="128" decoding="async" fetchpriority="high"></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/attend.png" alt="Student Time Attendance" width="128" height="128" ></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">เช็คเวลา</span><span class="w">มาเรียน</span><span class="w">ของ</span><span class="w">นักเรียน</span></h2>
       <span class="sub">Student Time Attendance</span>
@@ -887,7 +1105,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-leave)" href="https://script.google.com/macros/s/AKfycbwJj_SYHR7y9Hi8KLzCq91LDaucroUg2HMiyMoQyPZ3oU1yws3AiEHXsQ6wHVnu6zb-JA/exec" target="_blank">
-    <div class="icon icon-logo icon-logo-full"><img src="icons/leave.png" alt="Leave System" width="128" height="128" decoding="async" fetchpriority="high"></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/leave.png" alt="Leave System" width="128" height="128" ></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">การลา</span><span class="w">และ</span><span class="w">ขออนุญาต</span><span class="w">ออก</span><span class="w">นอกสถานที่</span></h2>
       <span class="sub">Leave &amp; Off-Site Permission System</span>
@@ -896,7 +1114,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-ai)" href="https://script.google.com/macros/s/AKfycbwgdhONRBC9Zfpq56c-ROkUNbdg3X1fMb3GOp5ydO9YWLJ7TnR3q8jTr5TszUyXteP8/exec" target="_blank">
-    <div class="icon icon-logo icon-logo-full"><img src="icons/ai.png" alt="AI Auto-Scheduling" width="128" height="128" decoding="async" fetchpriority="high"></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/ai.png" alt="AI Auto-Scheduling" width="128" height="128" ></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">จัดตารางสอน</span><span class="w">อัตโนมัติ</span><span class="w">ด้วย</span> <span class="w">AI</span></h2>
       <span class="sub">AI Auto-Scheduling System</span>
@@ -905,7 +1123,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-safety)" href="https://script.google.com/macros/s/AKfycbwuAQJCUEGq04f6brBtPFwHVrH7Kh9LXvDxy-nyk0KuK61v4AXwDP-8qX3Y1y5WI62bIQ/exec" target="_blank">
-    <div class="icon icon-logo icon-logo-full"><img src="icons/safety.png" alt="School Safety" width="128" height="128" decoding="async" fetchpriority="high"></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/safety.png" alt="School Safety" width="128" height="128" ></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">เฝ้าระวัง</span><span class="w">และ</span><span class="w">แจ้งเตือน</span><span class="w">ความปลอดภัย</span><span class="w">ใน</span><span class="w">สถานศึกษา</span></h2>
       <span class="sub">School Safety Monitoring &amp; Alert System</span>
@@ -914,7 +1132,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-hr)" href="https://script.google.com/macros/s/AKfycbyQgwz2-VlrZPWU0EZeo8kyXflR_w_BysrwU7MgOWfUyXD0PmyAvxDiohbC4vbpU-6h/exec" target="_blank">
-    <div class="icon icon-logo icon-logo-full"><img src="icons/hr.png" alt="HR System" width="128" height="128" decoding="async" fetchpriority="high"></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/hr.png" alt="HR System" width="128" height="128" ></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">สารสนเทศ</span><span class="w">บริหาร</span><span class="w">งานบุคคล</span></h2>
       <span class="sub">Human Resource Information System</span>
@@ -923,7 +1141,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-data)" href="https://script.google.com/macros/s/AKfycbw-7_4fJyuQtWwlcD7BHe00yrdbULNMluTkxYH4ooj4rTj1ddecNkzU6lONNR5b3e_iqg/exec" target="_blank" rel="noopener">
-    <div class="icon icon-logo icon-logo-full"><img src="icons/drive.png" alt="TPW School Drive" width="128" height="128" decoding="async" fetchpriority="high"></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/drive.png" alt="TPW School Drive" width="128" height="128" ></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">บริหาร</span><span class="w">จัดการ</span><span class="w">คลังข้อมูล</span></h2>
       <span class="sub">TPW School Drive</span>
@@ -932,7 +1150,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-lms)" data-probe href="https://www.tpw.ac.th/digilms" target="_blank" rel="noopener">
-    <div class="icon icon-logo icon-logo-full"><img src="digilms-logo.png" alt="DIGI LMS" decoding="async" onerror="this.parentNode.classList.remove('icon-logo','icon-logo-full');this.outerHTML='<i class=&quot;fa-solid fa-graduation-cap&quot;></i>'"></div>
+    <div class="icon icon-logo icon-logo-full"><img src="digilms-logo.png" alt="DIGI LMS" loading="eager" decoding="async" onerror="this.parentNode.classList.remove('icon-logo','icon-logo-full');this.outerHTML='<i class=&quot;fa-solid fa-graduation-cap&quot;></i>'"></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">บริหาร</span><span class="w">จัดการ</span><span class="w">การเรียนรู้</span> <span class="w">(DIGI LMS)</span></h2>
       <span class="sub">Learning Management System</span>
@@ -941,7 +1159,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-egp)" data-probe href="https://www.tpw.ac.th/miniegp/" target="_blank" rel="noopener">
-    <div class="icon icon-logo icon-logo-full"><img src="icons/egp.png" alt="DIGI EGP" width="128" height="128" decoding="async" fetchpriority="high"></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/egp.png" alt="DIGI EGP" width="128" height="128" ></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">บริหาร</span><span class="w">พัสดุ</span><span class="w">และ</span><span class="w">สินทรัพย์</span><span class="w">สถานศึกษา</span> <span class="w">(DIGI EGP)</span></h2>
       <span class="sub">Digital Procurement, Inventory &amp; Asset Management</span>
@@ -950,7 +1168,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-digi)" data-probe href="https://www.tpw.ac.th/digitools" target="_blank" rel="noopener">
-    <div class="icon icon-logo"><img src="digitools-logo.png" alt="DIGI Tools" decoding="async" onerror="this.parentNode.classList.remove('icon-logo');this.outerHTML='<i class=&quot;fa-solid fa-toolbox&quot;></i>'"></div>
+    <div class="icon icon-logo"><img src="digitools-logo.png" alt="DIGI Tools" loading="eager" decoding="async" onerror="this.parentNode.classList.remove('icon-logo');this.outerHTML='<i class=&quot;fa-solid fa-toolbox&quot;></i>'"></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">เครื่องมือ</span><span class="w">จัดการ</span><span class="w">ภาพ</span><span class="w">และ</span><span class="w">เอกสาร</span> <span class="w">(DIGI Tools)</span></h2>
       <span class="sub">Image &amp; Document Tools</span>
@@ -959,7 +1177,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-server)" id="serverCard" data-probe href="http://125.27.30.113/monitor/login.php" target="_blank">
-    <div class="icon icon-logo icon-logo-full"><img src="icons/server.png" alt="TPW Server" width="128" height="128" decoding="async" fetchpriority="high"></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/server.png" alt="TPW Server" width="128" height="128" ></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">ศูนย์ควบคุม</span> <span class="w">Server</span></h2>
       <span class="sub">TPW Server</span>
@@ -968,7 +1186,7 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-store)" href="https://www.tpw.ac.th/pos/pos" target="_blank">
-    <div class="icon icon-logo icon-logo-full"><img src="icons/store.png" alt="Online Welfare Store" width="128" height="128" decoding="async" fetchpriority="high"></div>
+    <div class="icon icon-logo icon-logo-full"><img src="icons/store.png" alt="Online Welfare Store" width="128" height="128" ></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">สวัสดิการ</span><span class="w">ร้านค้า</span><span class="w">ออนไลน์</span></h2>
       <span class="sub">Online Welfare Store System</span>
@@ -977,10 +1195,19 @@ body{
   </a>
 
   <a class="card" style="--c:var(--c-ruijie)" href="https://cloud-as.ruijienetworks.com/sso/login?service=https%3A%2F%2Fcloud-as.ruijienetworks.com%2Fwebproxy%2Fsso%2Fback%3Frewrite%3Doff%26back%3Dhttps%253A%252F%252Fcloud-as.ruijienetworks.com%252Fmacc5%252FadminIntl%252F%2523%252Ftheme-gateway" target="_blank" rel="noopener">
-    <div class="icon icon-logo"><img src="ruijie-logo.svg" alt="Ruijie" loading="lazy" onerror="this.parentNode.classList.remove('icon-logo');this.outerHTML='<i class=&quot;fa-solid fa-wifi&quot;></i>'"></div>
+    <div class="icon icon-logo"><img src="ruijie-logo.svg" alt="Ruijie" loading="eager" onerror="this.parentNode.classList.remove('icon-logo');this.outerHTML='<i class=&quot;fa-solid fa-wifi&quot;></i>'"></div>
     <div class="text">
       <h2><span class="w">ระบบ</span><span class="w">พิสูจน์</span><span class="w">ตัวตน</span><span class="w">ระบบ</span> <span class="w">Internet</span></h2>
       <span class="sub">Ruijie Cloud Internet Authentication</span>
+    </div>
+    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+
+  <a class="card" style="--c:var(--c-workspace)" href="https://mail.google.com/" target="_blank" rel="noopener">
+    <div class="icon icon-google"><img src="icons/google-workspace.png" alt="Google" width="128" height="106" loading="eager" decoding="async"></div>
+    <div class="text">
+      <h2><span class="w">Google</span> <span class="w">Workspace</span> <span class="w">For</span> <span class="w">Education</span></h2>
+      <span class="sub">tpwschool@tpw.ac.th</span>
     </div>
     <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
   </a>
@@ -1084,6 +1311,54 @@ body{
       showModal();
     }
   });
+  });
+})();
+
+/* ---------- Copy current page link ---------- */
+(function(){
+  var button = document.getElementById('copyLink');
+  if(!button) return;
+  var icon = button.querySelector('i');
+  var timer;
+
+  function fallbackCopy(value){
+    var field = document.createElement('textarea');
+    field.value = value;
+    field.setAttribute('readonly','');
+    field.style.position = 'fixed';
+    field.style.left = '-9999px';
+    document.body.appendChild(field);
+    field.select();
+    var copied = false;
+    try{ copied = document.execCommand('copy'); }catch(_){ copied = false; }
+    field.remove();
+    if(!copied) throw new Error('copy failed');
+  }
+
+  button.addEventListener('click', async function(){
+    try{
+      var link = window.location.href;
+      if(navigator.clipboard && window.isSecureContext){
+        try{ await navigator.clipboard.writeText(link); }
+        catch(_){ fallbackCopy(link); }
+      }else{
+        fallbackCopy(link);
+      }
+      button.classList.add('copied');
+      button.title = 'คัดลอกลิงก์แล้ว';
+      button.setAttribute('aria-label','คัดลอกลิงก์แล้ว');
+      icon.className = 'fa-solid fa-check';
+      clearTimeout(timer);
+      timer = setTimeout(function(){
+        button.classList.remove('copied');
+        button.title = 'คัดลอกลิงก์หน้านี้';
+        button.setAttribute('aria-label','คัดลอกลิงก์หน้านี้');
+        icon.className = 'fa-solid fa-link';
+      },1800);
+    }catch(_){
+      button.title = 'คัดลอกไม่สำเร็จ';
+      button.setAttribute('aria-label','คัดลอกไม่สำเร็จ');
+    }
   });
 })();
 
