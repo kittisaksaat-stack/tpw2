@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="preload" as="image" href="images/tpw-campus-header-painted.jpg" fetchpriority="high">
 
 <title>โรงเรียนทุ่งโพวิทยา | Digital Platform</title>
 
@@ -892,6 +893,7 @@ body{ padding:30px 32px calc(34px + env(safe-area-inset-bottom)); }
 .header-photo{
   position:absolute;z-index:0;top:0;right:0;bottom:36px;left:0;width:100%;
   background:url("images/tpw-campus-header-painted.jpg") center 62% / cover no-repeat;
+  background-color:#FFF9ED;
   pointer-events:none;
 }
 .header-photo::after{
@@ -1028,6 +1030,12 @@ body{padding-bottom:0;}
   .chip:not(.update-chip),.chip.update-chip{width:40px;height:38px;border-radius:11px;}
   .chip.update-chip{flex-basis:40px;min-height:38px;}
   .chip:not(.update-chip) i,.chip.update-chip i{font-size:16px;}
+}
+.menu{grid-auto-rows:1fr;align-items:stretch;}
+.menu>.card{height:100%;}
+@media (max-width:640px){
+  .menu{grid-auto-rows:auto;}
+  .menu>.card{height:auto;}
 }
 
 </style>
